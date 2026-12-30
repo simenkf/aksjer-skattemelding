@@ -415,6 +415,9 @@ main {
   align-items: end;
   margin-bottom: 35px;
 }
+.overview-heading .primary-button {
+  margin-top: 18px;
+}
 .overview .lede {
   margin-top: 22px;
   max-width: 580px;
@@ -1351,8 +1354,18 @@ details a {
   color: var(--red);
   margin-top: 2px;
 }
+.notice-info {
+  border-left-color: var(--cobalt);
+  background: var(--blue-wash);
+}
+.notice-info > svg {
+  color: var(--cobalt);
+}
 .notice p {
   font-size: 12px;
+}
+.notice + .lede {
+  margin-top: 24px;
 }
 .formula-band {
   display: flex;
@@ -1576,6 +1589,7 @@ progress::-moz-progress-bar {
 }
 .download-feature .primary-button:hover {
   background: var(--green-dark);
+  color: var(--white);
 }
 .download-feature .primary-button .file-type {
   color: inherit;

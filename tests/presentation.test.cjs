@@ -38,6 +38,7 @@ test("the introductory chapters precede the guide, preserving existing chapter I
   assert.deepEqual(chapterIds, [
     "oversikt",
     "ansvarsfraskrivelse",
+    "for-du-leser",
     "grunnlaget",
     "hva-er-skattemeldingen",
     "espp",
@@ -46,6 +47,7 @@ test("the introductory chapters precede the guide, preserving existing chapter I
     "w8ben",
     "kredittfradrag",
     "skjerming",
+    "acn-skatt",
     "regnearket",
     "v2a",
     "spareeksempler",
@@ -63,26 +65,36 @@ test("the introductory chapters precede the guide, preserving existing chapter I
       chapterIds,
     );
   }
-  assert.match(html, /id="chapter-total">19</);
-  assert.match(html, /id="chapter-progress"\s+value="1"\s+max="19"/);
-  assert.match(html, /class="edition-tag">01—19</);
+  assert.match(html, /id="chapter-total">21</);
+  assert.match(html, /id="chapter-progress"\s+value="1"\s+max="21"/);
+  assert.match(html, /class="edition-tag">01—21</);
   assert.match(chapterMarkup("oversikt"), /data-title="Start"/);
   assert.match(html, /id="chapter-label">Start</);
 });
 
-test("both chapter menus group the three basics after Start and the disclaimer", () => {
+test("the guide recommends ACN Skatt while keeping the Excel downloads", () => {
+  for (const id of ["oversikt", "acn-skatt"]) {
+    assert.match(chapterMarkup(id), /href="https:\/\/acnskatt\.app\/"/);
+  }
+  assert.match(chapterMarkup("for-du-leser"), /href="#acn-skatt" data-nav\s*>[^<]*kapittel 12/);
+  const excel = chapterMarkup("regnearket");
+  assert.match(excel, /class="notice"[\s\S]*href="#acn-skatt"[\s\S]*\.xlsx"/);
+  assert.equal(excel.match(/\.xlsx"/g).length, 3);
+});
+
+test("both chapter menus group the three basics after the introduction", () => {
   const expectedGroups = [
     ["Det grunnleggende", ["grunnlaget", "hva-er-skattemeldingen", "espp"]],
-    ["Fra aksjer til skattemelding", chapterIds.slice(5, 13)],
-    ["Videre med aksjene", chapterIds.slice(13, 16)],
-    ["Test og oppsummering", chapterIds.slice(16)],
+    ["Fra aksjer til skattemelding", chapterIds.slice(6, 15)],
+    ["Videre med aksjene", chapterIds.slice(15, 18)],
+    ["Test og oppsummering", chapterIds.slice(18)],
   ];
   for (const id of ["chapter-nav", "contents-dialog"]) {
     const menu = html.slice(html.indexOf(`id="${id}"`)).split("</nav>")[0];
     const [ungrouped, ...groups] = menu.split('<p class="nav-group">');
     const links = (markup) =>
       [...markup.matchAll(/href="#([^"]+)" data-nav/g)].map((match) => match[1]);
-    assert.deepEqual(links(ungrouped), ["oversikt", "ansvarsfraskrivelse"]);
+    assert.deepEqual(links(ungrouped), chapterIds.slice(0, 3));
     assert.deepEqual(
       groups.map((group) => [group.split("</p>")[0], links(group)]),
       expectedGroups,
