@@ -15,10 +15,11 @@ const chapterIds = [...html.matchAll(/id="([^"]+)"\s+data-chapter/g)].map(
 );
 const chapterMarkup = (id) =>
   html.slice(html.indexOf(`id="${id}"\n`)).split("</section>")[0];
-const quizMarkup = html.slice(
+const normalizeWhitespace = (markup) => markup.replace(/\s+/g, " ");
+const quizMarkup = normalizeWhitespace(html.slice(
   html.indexOf('id="final-quiz"'),
   html.indexOf('<div class="quiz-controls"'),
-);
+));
 const quizQuestions = quizMarkup
   .split('<div class="quiz-question" data-quiz-question>')
   .slice(1);
@@ -117,11 +118,11 @@ test("both chapter menus group the three basics after the introduction", () => {
 });
 
 test("the share illustration has exactly one cell per share", () => {
-  const shares = chapterMarkup("grunnlaget");
+  const shares = normalizeWhitespace(chapterMarkup("grunnlaget"));
   assert.match(shares, /data-title="Hva er en aksje"/);
   assert.match(shares, /id="title-grunnlaget"[^>]*>\s*Hva er en aksje\s*</);
   const grid = shares.split('class="ownership-grid"')[1].split("</div>")[0];
-  assert.equal([...grid.matchAll(/<span><\/span>/g)].length, 100);
+  assert.equal([...grid.matchAll(/<span\s*>\s*<\/span\s*>/g)].length, 100);
   assert.match(grid, /aria-label="20 av 100 aksjer er dine: du eier 20 prosent av selskapet"/);
   assert.match(shares, /Én rute = én aksje/);
   assert.match(shares, /20 grønne er dine, de 80 lyse/);
@@ -137,9 +138,9 @@ test("the share illustration has exactly one cell per share", () => {
 });
 
 test("the share introduction explains dividends, appreciation and shareholder influence", () => {
-  const shares = chapterMarkup("grunnlaget");
+  const shares = normalizeWhitespace(chapterMarkup("grunnlaget"));
   assert.match(shares, /Accenture betaler normalt utbytte fire ganger i\s+året/);
-  assert.match(shares, /eksempelsatsen \$1,48 per aksje får du \$29,60 per\s+utbetaling for 20 aksjer/);
+  assert.match(shares, /I FY27 får du \$1,71 per aksje\. Holder du 200 aksjer blir det \$342 per utbetaling, totalt \$1 368 per år/);
   assert.match(shares, /<h4>Verdiøkning<\/h4>/);
   assert.doesNotMatch(shares, /<h4>Verdiendring<\/h4>/);
   assert.match(shares, /Først når du selger, realiseres gevinsten/);
@@ -191,7 +192,8 @@ test("the W-8 BEN chapter explains its purpose, UBS flow and typical Norwegian f
   assert.match(text, /når du har rett til skatteavtalefordelene/);
   assert.match(text, /Norge og USA har en skatteavtale/);
   assert.match(text, /Amerikanske skattepliktige personer skal normalt ikke bruke W-8 BEN/);
-  assert.match(text, /ikke en universell W-8 BEN-sats for alle aksjer/);
+  assert.match(text, /Svar alltid etter din faktiske situasjon, også om bindinger til USA/);
+  assert.match(text, /Følg UBS- og IRS-veiledningen hvis forholdene dine avviker fra eksemplene/);
 });
 
 test("the foreign tax credit chapter explains double taxation and both credit caps directly", () => {
@@ -364,7 +366,7 @@ test("all 20 quiz questions have one correct choice, explanations and a valid ch
   assert.match(html, /20 spørsmål fra hele guiden/);
   assert.match(html, /id="quiz-position">Spørsmål 1 av 20</);
   assert.match(html, /id="quiz-answered" role="status">0 av 20 besvart</);
-  assert.match(html, /id="quiz-progress" value="0" max="20"/);
+  assert.match(quizMarkup, /id="quiz-progress" value="0" max="20"/);
   for (const question of quizQuestions) {
     assert.equal([...question.matchAll(/data-quiz-answer="/g)].length, 3);
     assert.equal([...question.matchAll(/data-quiz-answer="correct"/g)].length, 1);
