@@ -9,7 +9,7 @@ const {
   calculateDividendScenario,
 } = require("../assets/presentation.js");
 
-const html = readFileSync(join(__dirname, "../presentation.html"), "utf8");
+const html = readFileSync(join(__dirname, "../index.html"), "utf8");
 const chapterIds = [...html.matchAll(/id="([^"]+)"\s+data-chapter/g)].map(
   (match) => match[1],
 );

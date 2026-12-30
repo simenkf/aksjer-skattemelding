@@ -2,11 +2,11 @@
 
 A Norwegian field guide to Accenture shares and the Norwegian tax return, by Simen Keiland Fondevik. Personal understanding, not professional tax or investment advice.
 
-[Open the live guide](https://simenkf.github.io/aksjer-skattemelding/presentation.html)
+[Open the live guide](https://guide.acnskatt.app/)
 
 ## Use locally
 
-Open [presentation.html](presentation.html) in a browser. No installation, build, or server is required. GitHub Pages serves the same files unchanged.
+Open [index.html](index.html) in a browser. No installation, build, or server is required. GitHub Pages serves the same files unchanged.
 
 The guide has 21 chapters, presentation and continuous-reading views, a searchable Norwegian/English glossary, interactive shielding/FIFO/V2A examples, seven savings scenarios (including an explicitly hypothetical no-documentation baseline), and a printable version of the entire guide. Start, a dedicated disclaimer, and a brief introduction to using the guide with ACN Skatt precede “Det grunnleggende”: shares (with one grid cell per share, market value, and share classes), the tax return and key dates, and ESPP. A final 20-question multiple-choice quiz covers concepts, calculations, and practical understanding before the TL;DR and sources. The first answer counts; each answer reveals an explanation and a chapter link. The quiz provides a total score, answer review, and restart. Numbered reporting tasks, key dates, and worked examples make it readable without a presenter; longer walkthroughs are expandable. Arrow keys, Page Up/Down, Space, Home, and End navigate in presentation mode when focus is outside a control. Native dialogs support Escape and focus trapping.
 
@@ -14,7 +14,7 @@ The checklist and preferred view are stored locally when browser storage is avai
 
 ## Structure
 
-- [presentation.html](presentation.html): semantic chapter content, forms, glossary, and source links. No inline styles or event handlers.
+- [index.html](index.html): semantic chapter content, forms, glossary, and source links. No inline styles or event handlers.
 - [assets/presentation.css](assets/presentation.css): design tokens, shared components, responsive layouts, reduced motion, and print rules.
 - [assets/presentation.js](assets/presentation.js): navigation, optional storage, dialogs, quizzes, and four pure example calculations.
 - [assets/vendor/lucide.min.js](assets/vendor/lucide.min.js): pinned Lucide 0.468.0, including its license notice.
