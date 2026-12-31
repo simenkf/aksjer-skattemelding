@@ -401,11 +401,9 @@ test("numeric quiz answers agree with the calculation models", () => {
     numericAnswer("SKJERMING / REGN SELV"),
     calculateShielding({ cost: 10000, rate: 3.3, dividend: 100 }).carried,
   );
-  // Chapter 19 still assumes no usable credit in its full-shielding question.
   const scenario = calculateDividendScenario({
     dividend: 10000,
     shielding: 10000,
-    claimCredit: false,
   });
   assert.equal(numericAnswer("SPAREEKSEMPLENE"), scenario.net);
   const sale = calculateSale(
@@ -437,6 +435,8 @@ test("conceptual quiz answers cover domicile, per-lot history and V2A factors", 
     "Hvor lenge du skal eie aksjene, om du kjøper flere fremover, og forventet utbytte",
   );
   assert.match(quizQuestion("SPAREEKSEMPLENE"), /full skjerming og W-8 BEN, men ikke V2A/);
+  assert.match(quizQuestion("SPAREEKSEMPLENE"), /Anta at du kan bruke 15 % av brutto utbytte som kreditfradrag/);
+  assert.match(quizQuestion("V2A / LØNNSOMHET"), /10 prosentpoeng med V2A, både med og uten skjerming/);
 });
 
 test("reporting questions distinguish year-end share wealth from sale reporting", () => {
