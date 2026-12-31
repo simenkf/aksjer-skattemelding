@@ -806,6 +806,20 @@ main {
   font-size: 12px;
   color: var(--muted);
 }
+.espp-cards {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  column-gap: 24px;
+}
+.espp-cards h3 {
+  font-size: 22px;
+}
+.espp-cards p {
+  font-size: 14px;
+}
+.espp-cards p + p {
+  margin-top: 16px;
+}
 .math-note {
   border-left: 3px solid var(--cobalt);
   padding-left: 22px;
@@ -1353,6 +1367,10 @@ details a {
 .notice > svg {
   color: var(--red);
   margin-top: 2px;
+}
+.notice-green {
+  border-left-color: var(--green);
+  background: var(--mint);
 }
 .notice-info {
   border-left-color: var(--cobalt);
@@ -2294,6 +2312,9 @@ dialog::backdrop {
 }
 
 @media (max-width: 800px) {
+  .espp-cards {
+    grid-template-columns: 1fr;
+  }
   :root {
     --topbar: 66px;
     --footer: 66px;
