@@ -297,7 +297,7 @@ test("the V2A calculator explains break-even as net savings covering the fee", (
   assert.match(text, /under grensen er besparelsen mindre enn gebyret/);
 });
 
-test("the V2A calculator explains 10 versus 25 percentage points before the inputs", () => {
+test("the V2A calculator bases net savings on usable credit, not shielding", () => {
   const v2a = chapterMarkup("v2a");
   const help = v2a.match(
     /<div class="v2a-saving-help" id="v2a-saving-help">([\s\S]*?)<\/div>/,
@@ -306,13 +306,11 @@ test("the V2A calculator explains 10 versus 25 percentage points before the inpu
   assert.ok(v2a.indexOf(help[0]) < v2a.indexOf('<form id="v2a-form">'));
   const text = help[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   assert.match(text, /hvor stor del av brutto utbytte du sparer/);
-  assert.match(text, /Uten skjerming: 10 prosentpoeng/);
-  assert.match(text, /utnytte hele skatteavtalegrensen på 15 % som kreditfradrag/);
+  assert.match(text, /Uten V2A: Irland trekker 25 % i kildeskatt/);
+  assert.match(text, /15 % av brutto utbytte som kreditfradrag/);
+  assert.match(text, /Med V2A: Irland trekker 0 % i kildeskatt/);
   assert.match(text, /25 − 15 = 10 prosentpoeng/);
-  assert.match(text, /Full skjerming: 25 prosentpoeng/);
-  assert.match(text, /Når skjermingen dekker hele utbyttet, er norsk skatt null/);
-  assert.match(text, /25 − 0 = 25 prosentpoeng/);
-  assert.match(text, /Ved delvis skjerming kan besparelsen ligge mellom 10 og 25 prosentpoeng/);
+  assert.match(text, /samme sats selv om skjermingsfradraget dekker hele utbyttet/);
   assert.match(
     v2a,
     /<input\s+type="number"\s+name="saving"\s+aria-describedby="v2a-saving-help"/,
@@ -330,13 +328,14 @@ test("the V2A worked calculation is inside the calculator and collapsed by defau
   assert.ok(v2a.indexOf(calculation[0]) < v2a.indexOf('class="math-note v2a-experience"'));
   const text = calculation[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   assert.match(text, /Break-even = engangsgebyr \/ besparelse per aksje, rundet opp til hele aksjer/);
-  assert.match(text, /\$6,52 × 5 år × \(10 \/ 100\) = \$3,26/);
-  assert.match(text, /\$500 \/ \$3,26 ≈ 153,37 aksjer/);
-  assert.match(text, /runder opp til 154 aksjer i gjennomsnitt/);
+  assert.match(v2a, /name="dividend"\s+value="6\.84"/);
+  assert.match(text, /\$6,84 × 5 år × \(10 \/ 100\) = \$3,42/);
+  assert.match(text, /\$500 \/ \$3,42 ≈ 146,2 aksjer/);
+  assert.match(text, /runder opp til 147 aksjer i gjennomsnitt/);
   for (const id of ["saving", "shares", "rounding"]) {
     assert.match(calculation[1], new RegExp(`id="v2a-calculation-${id}"`));
   }
-  assert.match(text, /full skjerming gjelde gjennom hele perioden/);
+  assert.match(text, /samlet norsk inntektsskatt som forholdsmessig faller på kategorien «annen utenlandsinntekt»/);
   assert.match(text, /ser bort fra alternativ refusjon fra Irland/);
   assert.match(text, /senere bruk av fremført kreditfradrag/);
   assert.match(
@@ -556,18 +555,18 @@ test("mixed gains and losses apply shielding before the lot results are summed",
 
 test("V2A example rounds up and handles zero expected savings", () => {
   assert.equal(
-    calculateV2A({ fee: 500, dividend: 6.52, years: 5, saving: 10 }),
-    154,
+    calculateV2A({ fee: 500, dividend: 6.84, years: 5, saving: 10 }),
+    147,
   );
   assert.equal(
     calculateV2A({ fee: 500, dividend: 0, years: 5, saving: 10 }),
     null,
   );
-  const savingPerShare = (6.52 * 5 * 10) / 100;
-  assert.ok(153 * savingPerShare < 500);
-  assert.ok(154 * savingPerShare >= 500);
-  assert.equal((153 * savingPerShare).toFixed(2), "498.78");
-  assert.equal((154 * savingPerShare).toFixed(2), "502.04");
+  const savingPerShare = (6.84 * 5 * 10) / 100;
+  assert.ok(146 * savingPerShare < 500);
+  assert.ok(147 * savingPerShare >= 500);
+  assert.equal((146 * savingPerShare).toFixed(2), "499.32");
+  assert.equal((147 * savingPerShare).toFixed(2), "502.74");
 });
 
 test("the hypothetical undocumented baseline adds 30 percent US withholding on gross", () => {
@@ -681,7 +680,7 @@ test("the full-sale walkthrough and full-shielding V2A example match their model
   assert.equal(result.taxable, 5000);
   assert.equal(result.taxable * 0.3784, 1892);
   assert.equal(
-    calculateV2A({ fee: 500, dividend: 6.52, years: 5, saving: 25 }),
-    62,
+    calculateV2A({ fee: 500, dividend: 6.84, years: 5, saving: 25 }),
+    59,
   );
 });

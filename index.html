@@ -2073,30 +2073,26 @@
                 <h4>Hva betyr «netto spart skatt»?</h4>
                 <p>
                   Feltet angir hvor stor del av brutto utbytte du sparer med
-                  V2A, etter at vi trekker fra kreditfradraget du ellers ville
-                  ha brukt i Norge:
+                  V2A. Vi sammenligner to tilfeller:
                 </p>
                 <ul class="plain-list">
                   <li>
-                    <strong>Uten skjerming: 10 prosentpoeng.</strong>
-                    Når du kan utnytte hele skatteavtalegrensen på 15 % som
-                    kreditfradrag, blir netto besparelse
-                    <strong>25 − 15 = 10 prosentpoeng</strong>. V2A fjerner den
-                    irske kildeskatten på 25 %, men samtidig faller
-                    kreditfradraget bort.
+                    <strong>Uten V2A:</strong> Irland trekker 25 % i kildeskatt.
+                    Vi antar at du kan bruke hele skatteavtalegrensen på 15 % av
+                    brutto utbytte som kreditfradrag i Norge.
                   </li>
                   <li>
-                    <strong>Full skjerming: 25 prosentpoeng.</strong>
-                    Når skjermingen dekker hele utbyttet, er norsk skatt null.
-                    Da får du heller ikke brukt kreditfradrag for den irske
-                    kildeskatten. Med V2A sparer du derfor hele beløpet:
-                    <strong>25 − 0 = 25 prosentpoeng</strong>.
+                    <strong>Med V2A:</strong> Irland trekker 0 % i kildeskatt.
+                    Da er det ingen irsk skatt å kreve kreditfradrag for.
                   </li>
                 </ul>
                 <p>
-                  Ved delvis skjerming kan besparelsen ligge mellom 10 og 25
-                  prosentpoeng, avhengig av hvor mye kreditfradrag du faktisk
-                  kan bruke.
+                  Netto sparer du <strong>25 − 15 = 10 prosentpoeng</strong>.
+                  Skjermingsfradrag påvirker ikke beregningen, da brutto utbytte
+                  legges til grunn i beregning av maksimalt kreditfradrag. Andre
+                  forutsetninger (ref. Skatteloven § 16-21 avsnitt (1)) kan
+                  gjøre at du får mindre enn 15% kreditfradrag, slik at netto
+                  besparesle blir mindre enn 10%.
                 </p>
               </div>
               <form id="v2a-form">
@@ -2113,7 +2109,7 @@
                     >Årlig utbytte / aksje, USD<input
                       type="number"
                       name="dividend"
-                      value="6.52"
+                      value="6.84"
                       min="0"
                       max="10000"
                       step="0.01" /></label
@@ -2138,41 +2134,42 @@
                 </div>
               </form>
               <div class="v2a-result" aria-live="polite" aria-atomic="true">
-                <strong id="v2a-result">154</strong
+                <strong id="v2a-result">147</strong
                 ><span id="v2a-result-label"
                   >aksjer i gjennomsnitt for å dekke gebyret</span
                 >
               </div>
               <p class="small">
                 Besparelse per aksje over perioden:
-                <strong id="v2a-per-share">$3,26</strong>. Konstant beholdning
+                <strong id="v2a-per-share">$3,42</strong>. Konstant beholdning
                 og utbytte; ingen diskontering, valutaeffekt eller andre
                 kostnader.
               </p>
               <details class="v2a-calculation" id="v2a-calculation">
                 <summary>Vis utregningen av break-even</summary>
                 <p>
-                  Besparelse per aksje = årlig utbytte × antall år × (netto
-                  spart skatt / 100). Break-even = engangsgebyr / besparelse per
-                  aksje, rundet opp til hele aksjer.
+                  Standardverdien for årlig utbytte er $1,71 × 4 = $6,84 per
+                  aksje. Besparelse per aksje = årlig utbytte × antall år ×
+                  (netto spart skatt / 100). Break-even = engangsgebyr /
+                  besparelse per aksje, rundet opp til hele aksjer.
                 </p>
                 <ol class="plain-list">
                   <li>
                     <strong>Netto spart skatt per aksje i perioden</strong
                     ><br />
                     <span id="v2a-calculation-saving"
-                      >$6,52 × 5 år × (10 / 100) = $3,26</span
+                      >$6,84 × 5 år × (10 / 100) = $3,42</span
                     >
                   </li>
                   <li>
                     <strong>Antall aksjer for å dekke gebyret</strong><br />
                     <span id="v2a-calculation-shares"
-                      >$500 / $3,26 ≈ 153,37 aksjer</span
+                      >$500 / $3,42 ≈ 146,2 aksjer</span
                     >
                   </li>
                 </ol>
                 <p id="v2a-calculation-rounding">
-                  Vi bruker urundede tall og runder opp til 154 aksjer i
+                  Vi bruker urundede tall og runder opp til 147 aksjer i
                   gjennomsnitt for å dekke gebyret.
                 </p>
                 <p>
@@ -2183,10 +2180,12 @@
                   høyde for et nytt behandlingsgebyr.
                 </p>
                 <p>
-                  For å regne med 25 prosentpoeng må full skjerming gjelde
-                  gjennom hele perioden. Eksempelet ser bort fra alternativ
-                  refusjon fra Irland og eventuell senere bruk av fremført
-                  kreditfradrag.
+                  Kreditfradraget kan ikke overstige betalt irsk skatt eller
+                  skatteavtalens grense på 15 % av brutto utbytte. Det kan
+                  heller ikke overstige den delen av samlet norsk inntektsskatt
+                  som forholdsmessig faller på kategorien «annen
+                  utenlandsinntekt» (§ 16-21). Kalkulatoren beregner ikke denne
+                  grensen.
                 </p>
               </details>
             </div>
