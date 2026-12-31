@@ -45,11 +45,11 @@ test("the introductory chapters precede the guide, preserving existing chapter I
     "espp",
     "tre-land",
     "skattemeldingen",
-    "w8ben",
-    "kredittfradrag",
     "skjerming",
+    "kreditfradrag",
     "acn-skatt",
     "regnearket",
+    "w8ben",
     "v2a",
     "spareeksempler",
     "utbytte",
@@ -74,19 +74,20 @@ test("the introductory chapters precede the guide, preserving existing chapter I
 });
 
 test("the guide recommends ACN Skatt while keeping the Excel downloads", () => {
-  for (const id of ["oversikt", "acn-skatt"]) {
+  for (const id of ["oversikt", "acn-skatt", "oppsummering"]) {
     assert.match(chapterMarkup(id), /href="https:\/\/acnskatt\.app\/"/);
   }
-  assert.match(chapterMarkup("for-du-leser"), /href="#acn-skatt" data-nav\s*>[^<]*kapittel 12/);
+  assert.match(chapterMarkup("for-du-leser"), /href="#acn-skatt" data-nav\s*>[^<]*kapittel 11/);
   const excel = chapterMarkup("regnearket");
   assert.match(excel, /class="notice"[\s\S]*href="#acn-skatt"[\s\S]*\.xlsx"/);
   assert.equal(excel.match(/\.xlsx"/g).length, 3);
 });
 
-test("both chapter menus group the three basics after the introduction", () => {
+test("both chapter menus separate tax reporting from withholding tax forms", () => {
   const expectedGroups = [
     ["Det grunnleggende", ["grunnlaget", "hva-er-skattemeldingen", "espp"]],
-    ["Fra aksjer til skattemelding", chapterIds.slice(6, 15)],
+    ["Fra aksjer til skattemelding", chapterIds.slice(6, 12)],
+    ["Skjemaer og kildeskatt", ["w8ben", "v2a", "spareeksempler"]],
     ["Videre med aksjene", chapterIds.slice(15, 18)],
     ["Test og oppsummering", chapterIds.slice(18)],
   ];
@@ -197,22 +198,22 @@ test("the W-8 BEN chapter explains its purpose, UBS flow and typical Norwegian f
 });
 
 test("the foreign tax credit chapter explains double taxation and both credit caps directly", () => {
-  const credit = chapterMarkup("kredittfradrag");
+  const credit = chapterMarkup("kreditfradrag");
   const text = credit.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   assert.match(text, /motvirke at samme inntekt beskattes to ganger/);
   assert.match(text, /utenlandsk skatt trekkes fra den norske skatten på inntekten/);
   assert.match(text, /Selv om det trekkes 25 % kildeskatt til Irland/);
-  assert.match(text, /øvre grense for kredittfradraget av skatteavtalen/);
+  assert.match(text, /øvre grense for kreditfradraget av skatteavtalen/);
   assert.match(text, /avtalen med Irland grensen til 15 % av brutto utbytte/);
   assert.doesNotMatch(text, /Den opprinnelige guiden/);
-  assert.match(text, /aldri bruke mer kredittfradrag for året enn den norske skatten på den samme inntekten før kredittfradrag/);
+  assert.match(text, /aldri bruke mer kreditfradrag for året enn den norske skatten på den samme inntekten før kreditfradrag/);
   assert.match(text, /uansett hvor mye skatt du har betalt i utlandet/);
-  assert.match(text, /skatt på utbyttet 1 000 kr, er dette også taket for kredittfradraget, selv om Irland har trukket 2 500 kr/);
-  assert.match(text, /Full skjerming kan gi null norsk skatt og dermed null kredittfradrag å bruke det året/);
+  assert.match(text, /skatt på utbyttet 1 000 kr, er dette også taket for kreditfradraget, selv om Irland har trukket 2 500 kr/);
+  assert.match(text, /Full skjerming kan gi null norsk skatt og dermed null kreditfradrag å bruke det året/);
 });
 
 test("the credit walkthrough video remains prominent outside collapsible details", () => {
-  const credit = chapterMarkup("kredittfradrag");
+  const credit = chapterMarkup("kreditfradrag");
   const outsideDetails = credit.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, "");
   const video = outsideDetails.match(
     /<a\s+class="document-link video-link"[\s\S]*?<\/a>/,
@@ -220,7 +221,7 @@ test("the credit walkthrough video remains prominent outside collapsible details
   assert.ok(video, "The video must be accessible without expanding details");
   assert.match(video[0], /href="https:\/\/www\.youtube\.com\/watch\?v=VzX4a1A9XNQ"/);
   assert.match(video[0], /data-lucide="circle-play" aria-hidden="true"/);
-  assert.match(video[0], /Se video om kredittfradrag/);
+  assert.match(video[0], /Se video om kreditfradrag/);
   assert.match(video[0], /target="_blank"/);
   assert.match(video[0], /rel="noopener"/);
   assert.match(video[0], /åpnes i ny fane/);
@@ -290,7 +291,7 @@ test("the V2A calculator explains break-even as net savings covering the fee", (
   const text = outsideDetails.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   assert.match(text, /Vi beregner break-even/);
   assert.match(text, /netto skattebesparelse med V2A skal dekke engangsgebyret/);
-  assert.match(text, /samme utbytte uten V2A, etter eventuelt kredittfradrag/);
+  assert.match(text, /samme utbytte uten V2A, etter eventuelt kreditfradrag/);
   assert.match(text, /Ved break-even går du i null etter gebyret/);
   assert.match(text, /Over grensen lønner V2A seg/);
   assert.match(text, /under grensen er besparelsen mindre enn gebyret/);
@@ -306,7 +307,7 @@ test("the V2A calculator explains 10 versus 25 percentage points before the inpu
   const text = help[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   assert.match(text, /hvor stor del av brutto utbytte du sparer/);
   assert.match(text, /Uten skjerming: 10 prosentpoeng/);
-  assert.match(text, /utnytte hele skatteavtalegrensen på 15 % som kredittfradrag/);
+  assert.match(text, /utnytte hele skatteavtalegrensen på 15 % som kreditfradrag/);
   assert.match(text, /25 − 15 = 10 prosentpoeng/);
   assert.match(text, /Full skjerming: 25 prosentpoeng/);
   assert.match(text, /Når skjermingen dekker hele utbyttet, er norsk skatt null/);
@@ -337,7 +338,7 @@ test("the V2A worked calculation is inside the calculator and collapsed by defau
   }
   assert.match(text, /full skjerming gjelde gjennom hele perioden/);
   assert.match(text, /ser bort fra alternativ refusjon fra Irland/);
-  assert.match(text, /senere bruk av fremført kredittfradrag/);
+  assert.match(text, /senere bruk av fremført kreditfradrag/);
   assert.match(
     v2a,
     /name="years"\s+value="5"\s+min="0"\s+max="5"/,
@@ -394,7 +395,7 @@ test("numeric quiz answers agree with the calculation models", () => {
     calculateShielding({ cost: 0, carried: 600, rate: 0, dividend: 1000 }).taxable,
   );
   assert.equal(
-    numericAnswer("KREDITTFRADRAG"),
+    numericAnswer("KREDITFRADRAG"),
     calculateDividendScenario({ dividend: 10000 }).credit,
   );
   assert.equal(

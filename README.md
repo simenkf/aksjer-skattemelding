@@ -36,7 +36,7 @@ For UI changes, open the HTML directly and check chapter navigation, reader mode
 
 ## ACN Skatt and the legacy spreadsheet
 
-Use [ACN Skatt](https://acnskatt.app/) for Accenture shares. Chapter 12 introduces the app. “Tidligere kalkulator” imports purchases from the old workbook, not sales. Chapter 13 keeps the original downloads available.
+Use [ACN Skatt](https://acnskatt.app/) for Accenture shares. Chapter 11 introduces the app. “Tidligere kalkulator” imports purchases from the old workbook, not sales. Chapter 12 keeps the original downloads available. Chapters 13–15 cover W-8 BEN, V2A and savings examples under “Skjemaer og kildeskatt”.
 
 Download [the v2 calculator](skjermingsfradrag-kalkulator/skjermingsfradrag-kalkulator-v2.xlsx), [a completed example](skjermingsfradrag-kalkulator/skjermingsfradrag-kalkulator-eksempel.xlsx), or [the manual v1 version](skjermingsfradrag-kalkulator/skjermingsfradrag-kalkulator-v1.xlsx).
 

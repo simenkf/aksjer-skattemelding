@@ -1367,23 +1367,20 @@ details a {
 .notice + .lede {
   margin-top: 24px;
 }
-.formula-band {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 0;
-  border-block: 1px solid var(--line);
+.shielding-formulas {
+  display: grid;
+  grid-template-columns: max-content auto;
+  gap: 12px 1ch;
+  width: fit-content;
   margin: 27px 0;
-  font: 12px var(--mono);
+  padding: 18px 24px;
+  border-radius: 6px;
+  background: var(--mint);
+  font: 13px/1.5 var(--mono);
 }
-.formula-band > strong {
+.shielding-formulas > strong {
   color: var(--green);
-  font-weight: 500;
-}
-.formula-band > svg {
-  color: var(--muted);
-  width: 17px;
+  font-weight: 600;
 }
 
 .lab {
@@ -2235,6 +2232,10 @@ dialog::backdrop {
   :root {
     --sidebar: 220px;
   }
+  .shielding-formulas {
+    padding: 16px;
+    font-size: 12px;
+  }
   .chapter {
     padding-inline: 32px;
   }
@@ -2599,14 +2600,15 @@ dialog::backdrop {
   .notice p {
     font-size: 12px;
   }
-  .formula-band {
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    font-size: 11px;
-    gap: 12px;
+  .shielding-formulas {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
-  .formula-band > span:first-child {
-    flex-basis: 100%;
+  .shielding-formulas > span {
+    text-wrap: balance;
+  }
+  .shielding-formulas > span + strong {
+    margin-top: 12px;
   }
   .lab-heading {
     padding: 20px;

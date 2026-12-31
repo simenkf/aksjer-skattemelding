@@ -110,11 +110,12 @@
           <a href="#skattemeldingen" data-nav
             ><span>08</span>Det du skal føre</a
           >
-          <a href="#w8ben" data-nav><span>09</span>W-8 BEN</a>
-          <a href="#kredittfradrag" data-nav><span>10</span>Kredittfradrag</a>
-          <a href="#skjerming" data-nav><span>11</span>Skjermingsfradrag</a>
-          <a href="#acn-skatt" data-nav><span>12</span>ACN Skatt</a>
-          <a href="#regnearket" data-nav><span>13</span>Excel (tidligere)</a>
+          <a href="#skjerming" data-nav><span>09</span>Skjermingsfradrag</a>
+          <a href="#kreditfradrag" data-nav><span>10</span>Kreditfradrag</a>
+          <a href="#acn-skatt" data-nav><span>11</span>ACN Skatt</a>
+          <a href="#regnearket" data-nav><span>12</span>Excel (tidligere)</a>
+          <p class="nav-group">Skjemaer og kildeskatt</p>
+          <a href="#w8ben" data-nav><span>13</span>W-8 BEN</a>
           <a href="#v2a" data-nav><span>14</span>V2A og lønnsomhet</a>
           <a href="#spareeksempler" data-nav
             ><span>15</span>Hva kan du spare?</a
@@ -192,7 +193,7 @@
             >
             <a class="topic-pill" href="#utbytte" data-nav>Utbytte</a>
             <a class="topic-pill" href="#w8ben" data-nav>W-8 BEN</a>
-            <a class="topic-pill" href="#kredittfradrag" data-nav>Kildeskatt</a>
+            <a class="topic-pill" href="#kreditfradrag" data-nav>Kildeskatt</a>
             <a class="topic-pill" href="#skjerming" data-nav
               >Skjermingsfradrag</a
             >
@@ -200,8 +201,8 @@
               >FIFU (FIFO) · gevinst &amp; tap</a
             >
             <a class="topic-pill" href="#v2a" data-nav>V2A</a>
-            <a class="topic-pill" href="#kredittfradrag" data-nav
-              >Kredittfradrag</a
+            <a class="topic-pill" href="#kreditfradrag" data-nav
+              >Kreditfradrag</a
             >
             <a class="topic-pill" href="#skattemeldingen" data-nav
               >Formue 31.12.</a
@@ -361,7 +362,7 @@
                 føre hvor i skattemeldingen.
               </p>
               <a class="primary-button" href="#acn-skatt" data-nav
-                >Se ACN Skatt i kapittel 12
+                >Se ACN Skatt i kapittel 11
                 <i data-lucide="arrow-right" aria-hidden="true"></i
               ></a>
             </div>
@@ -587,8 +588,8 @@
                     <h4>Rett feil og legg til det som mangler</h4>
                     <p>
                       Utenlandske aksjer hos UBS er normalt ikke forhåndsutfylt.
-                      Hent årsoppgave, utbytte og transaksjoner, og kontroller
-                      formue, inntekter og fradrag.
+                      Hent data fra UBS og regn ut det som skal føres, eller
+                      (anbefalt) bruk acnskatt.app til å beregne alt for deg.
                     </p>
                   </div>
                 </li>
@@ -849,7 +850,7 @@
               <h3>Norge</h3>
               <p>
                 Som skattemessig bosatt i Norge rapporterer du utenlandsk
-                inntekt og formue, og vurderer skjerming og kredittfradrag.
+                inntekt og formue, og vurderer skjerming og kreditfradrag.
               </p>
               <div class="jurisdiction-action">
                 <span>Dokumentet</span
@@ -1070,306 +1071,13 @@
 
         <section
           class="chapter"
-          id="w8ben"
-          data-chapter
-          data-title="W-8 BEN"
-          aria-labelledby="title-w8ben"
-        >
-          <div class="chapter-eyebrow">
-            <span class="section-number">09 / DOKUMENTASJON</span
-            ><span class="quiet-tag">USA</span>
-          </div>
-          <h2 class="chapter-title" id="title-w8ben" tabindex="-1">
-            Fortell megleren <br />hvem du er.
-          </h2>
-          <p class="lede">
-            W-8 BEN dokumenterer overfor UBS og amerikanske skattemyndigheter at
-            du er en ikke-amerikansk person. Vi fyller det ut for å bekrefte
-            skattestatusen vår og unngå unødvendig amerikansk kildeskatt på
-            Accenture-utbyttet. Skjemaet fylles ut og signeres digitalt inne på
-            UBS sine sider.
-          </p>
-          <div class="two-column">
-            <div>
-              <h3>Start hos UBS</h3>
-              <ol class="numbered-list">
-                <li>
-                  Logg inn i UBS-portalen via den gjeldende veiledningen i
-                  MyHoldings.
-                </li>
-                <li>
-                  Ved innlogging dukker det typisk opp et dialogvindu når du må
-                  fylle ut eller fornye W-8 BEN. Hvis ikke, finn
-                  skattedokumentasjonen og sjekk om skjemaet er registrert og
-                  gyldig.
-                </li>
-                <li>
-                  Fyll ut eller forny digitalt når UBS ber om det. Skjemaet
-                  leveres til megleren, ikke direkte til IRS.
-                </li>
-                <li>
-                  Kontroller status etter innsending og meld fra ved endret
-                  bosted eller skattestatus.
-                </li>
-              </ol>
-              <a
-                class="document-link"
-                href="assets/w-8-ben.pdf"
-                target="_blank"
-                rel="noopener"
-                ><i data-lucide="file-text"></i
-                ><span
-                  >Veiledning til W-8 BEN<small
-                    >Lokalt dokument · PDF</small
-                  ></span
-                ><i data-lucide="arrow-up-right"></i
-              ></a>
-            </div>
-            <div class="document-explainer">
-              <span class="document-label">DOKUMENT 01 / USA</span>
-              <h3>W-8 BEN</h3>
-              <p>Certificate of Foreign Status<br />of Beneficial Owner</p>
-              <dl class="data-list">
-                <div>
-                  <dt>Hvor?</dt>
-                  <dd>UBS-portalen</dd>
-                </div>
-                <div>
-                  <dt>Pris</dt>
-                  <dd>Normalt gratis</dd>
-                </div>
-                <div>
-                  <dt>Gyldighet</dt>
-                  <dd>Normalt ut tredje kalenderår etter signering*</dd>
-                </div>
-                <div>
-                  <dt>Ikke det samme som</dt>
-                  <dd>Irsk fritak / V2A</dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-          <details open>
-            <summary>Hva svarer du i feltene?</summary>
-            <p>
-              Oppgi korrekt navn, adresse, fødselsdato, statsborgerskap og
-              skattemessig bosted. For deg som er skattemessig bosatt i Norge,
-              ikke er en amerikansk skattepliktig person og ikke har amerikansk
-              skattenummer, er dette de typiske svarene:
-            </p>
-            <ul class="plain-list">
-              <li>
-                <strong>«US tax payer ID»:</strong> Svar «nei», eller la feltet
-                stå blankt hvis løsningen tillater det, når du ikke har et
-                amerikansk skattenummer.
-              </li>
-              <li>
-                <strong>SSN (linje 5):</strong> Har du ikke et amerikansk Social
-                Security Number, hopper du over feltet. Norsk fødselsnummer skal
-                ikke føres her.
-              </li>
-              <li>
-                <strong>FTIN (linje 6a):</strong> Utenlandsk skattenummer er
-                normalt ditt norske fødselsnummer, eventuelt D-nummer hvis det
-                er ditt norske skattenummer.
-              </li>
-              <li>
-                <strong>«Would you like to claim a tax treaty?»:</strong>
-                Svar «ja» og velg Norge som bostedsland når du har rett til
-                skatteavtalefordelene som skattemessig bosatt i Norge. Norge og
-                USA har en skatteavtale.
-              </li>
-            </ul>
-            <p>
-              Svar alltid etter din faktiske situasjon, også om bindinger til
-              USA. Følg UBS- og IRS-veiledningen hvis forholdene dine avviker
-              fra eksemplene. Amerikanske skattepliktige personer skal normalt
-              ikke bruke W-8 BEN.
-            </p>
-          </details>
-          <p class="source-note">
-            *Endrede forhold kan gjøre skjemaet ugyldig tidligere.
-          </p>
-          <div class="takeaway">
-            <span>TA MED DEG</span>
-            <p>
-              Sjekk dokumentstatusen hos UBS. Et gyldig W-8 BEN fjerner ikke
-              irsk kildeskatt og fritar deg ikke fra norsk skatt.
-            </p>
-          </div>
-        </section>
-
-        <section
-          class="chapter"
-          id="kredittfradrag"
-          data-chapter
-          data-title="Kredittfradrag"
-          aria-labelledby="title-kredittfradrag"
-        >
-          <div class="chapter-eyebrow">
-            <span class="section-number">10 / DOBBELTBESKATNING</span
-            ><span class="quiet-tag">NORGE</span>
-          </div>
-          <h2 class="chapter-title" id="title-kredittfradrag" tabindex="-1">
-            Skatt betalt ute. <br />Fradrag i norsk skatt.
-          </h2>
-          <div class="notice">
-            <i data-lucide="circle-alert" aria-hidden="true"></i>
-            <p>
-              <strong>NB! Retten til kredittfradrag er ikke avklart.</strong>
-              Vi kan søke om fritak fra irsk kildeskatt med skjema V2A. Den 29.
-              desember 2026 sendte jeg en formell forespørsel til Skatteetaten
-              for å få avklart om denne muligheten i seg selv påvirker retten
-              til kredittfradrag i Norge. Jeg oppdaterer presentasjonen når jeg
-              får svar. Inntil videre lener jeg mot at vi ikke har rett på
-              kredittfradrag, og da kan vi se bort fra denne sliden og alt som
-              handler om kredittfradrag
-            </p>
-          </div>
-          <p class="lede">
-            Utbytte fra utenlandske aksjer skal oppgis i Norge, selv om det
-            allerede er trukket skatt i utlandet. Kredittfradrag skal motvirke
-            at samme inntekt beskattes to ganger. Hvis du har rett til
-            fradraget, kan du kreve at utenlandsk skatt trekkes fra den norske
-            skatten på inntekten. For utbytte fra Accenture er det den irske
-            kildeskatten som er aktuell. Tre begrensninger avgjør hvor stort
-            fradraget i så fall kan bli.
-          </p>
-          <div class="two-column">
-            <div>
-              <h3>Tre begrensninger å kjenne</h3>
-              <ol class="explanation-list">
-                <li>
-                  <span>01</span>
-                  <div>
-                    <h4>Faktisk betalt utenlandsk skatt</h4>
-                    <p>
-                      Du må kunne dokumentere inntekten og skatten. Har du ikke
-                      betalt kildeskatt, er det ikke noe slikt trekk å kreve
-                      kredittfradrag for.
-                    </p>
-                  </div>
-                </li>
-                <li>
-                  <span>02</span>
-                  <div>
-                    <h4>Skatteavtalen</h4>
-                    <p>
-                      Selv om det trekkes 25 % kildeskatt til Irland, bestemmes
-                      øvre grense for kredittfradraget av skatteavtalen med
-                      landet inntekten kommer fra. For en privat aksjonær bosatt
-                      i Norge setter avtalen med Irland grensen til 15 % av
-                      brutto utbytte.
-                    </p>
-                  </div>
-                </li>
-                <li>
-                  <span>03</span>
-                  <div>
-                    <h4>Norsk skatt på inntekten</h4>
-                    <p>
-                      Du kan aldri bruke mer kredittfradrag for året enn den
-                      norske skatten på den samme inntekten før kredittfradrag,
-                      uansett hvor mye skatt du har betalt i utlandet. Er norsk
-                      skatt på utbyttet 1 000 kr, er dette også taket for
-                      kredittfradraget, selv om Irland har trukket 2 500 kr.
-                      Full skjerming kan gi null norsk skatt og dermed null
-                      kredittfradrag å bruke det året.
-                    </p>
-                  </div>
-                </li>
-              </ol>
-            </div>
-            <div class="worked-example">
-              <span class="mono"
-                >REGNEEKSEMPEL / IKKE ET LØFTE OM REFUSJON</span
-              >
-              <p>
-                Her antar vi ingen skjerming og 37,84 % norsk skatt, altså 3 784
-                kr før kredittfradrag. Satsene er kun til illustrasjon.
-              </p>
-              <dl class="calculation-list">
-                <div>
-                  <dt>Brutto utbytte</dt>
-                  <dd>10 000 kr</dd>
-                </div>
-                <div>
-                  <dt>Irsk kildeskatt i eksempelet, 25 %</dt>
-                  <dd>2 500 kr</dd>
-                </div>
-                <div>
-                  <dt>Eksemplets avtalegrense, 15 %</dt>
-                  <dd>1 500 kr</dd>
-                </div>
-                <div class="calculation-total">
-                  <dt>Mulig kredittfradrag</dt>
-                  <dd>Inntil 1 500 kr</dd>
-                </div>
-              </dl>
-              <p>
-                Med 1 500 kr i anvendt kredittfradrag blir norsk skatt 3 784 − 1
-                500 =
-                <strong>2 284 kr</strong>. Etter irsk og norsk skatt beholder du
-                10 000 − 2 500 − 2 284 = <strong>5 216 kr</strong>. Det faktiske
-                kredittfradraget kan være lavere.
-              </p>
-            </div>
-          </div>
-          <div class="notice">
-            <i data-lucide="circle-alert" aria-hidden="true"></i>
-            <p>
-              <strong>Fradrag i skatten, ikke i utbyttet.</strong> Skjerming
-              reduserer skattegrunnlaget. Kredittfradrag reduserer selve den
-              norske skatten innenfor gjeldende grenser.
-            </p>
-          </div>
-          <a
-            class="document-link video-link"
-            href="https://www.youtube.com/watch?v=VzX4a1A9XNQ"
-            target="_blank"
-            rel="noopener"
-            ><i data-lucide="circle-play" aria-hidden="true"></i
-            ><span
-              >Se video om kredittfradrag<small
-                >Praktisk gjennomgang · YouTube · åpnes i ny fane</small
-              ></span
-            ><i data-lucide="arrow-up-right" aria-hidden="true"></i
-          ></a>
-          <details>
-            <summary>Hvor i skattemeldingen?</summary>
-            <p>
-              Se etter utenlandske aksjer, utbytte og «Metode ved
-              dobbeltbeskatning» / «Kredittfradrag». Bruk brutto utbytte som
-              grunnlag for avtalegrensen. Oppgi dokumentert betalt kildeskatt
-              slik skjemaet ber om. Kontroller beregningen og ikke bare kopier
-              tidligere skjermbilder.
-            </p>
-            <p>
-              Ubenyttet kredittfradrag kan ha egne regler om fremføring. Det er
-              ikke det samme som fremført skjerming.
-            </p>
-          </details>
-          <a class="text-link" href="#spareeksempler" data-nav
-            >Se sju eksempler på spart skatt <i data-lucide="arrow-up-right"></i
-          ></a>
-          <div class="takeaway">
-            <span>TA MED DEG</span>
-            <p>
-              Ikke regn 15 % som en ubetinget utbetaling fra Norge.
-              Dokumentasjon, skatteavtale og norsk skatt setter rammene.
-            </p>
-          </div>
-        </section>
-
-        <section
-          class="chapter"
           id="skjerming"
           data-chapter
           data-title="Skjermingsfradrag"
           aria-labelledby="title-skjerming"
         >
           <div class="chapter-eyebrow">
-            <span class="section-number">11 / DET VIKTIGE FRADRAGET</span
+            <span class="section-number">09 / DET VIKTIGE FRADRAGET</span
             ><span class="quiet-tag">ETT KJØP OM GANGEN</span>
           </div>
           <h2 class="chapter-title" id="title-skjerming" tabindex="-1">
@@ -1384,12 +1092,12 @@
           <p>
             Skjermingen følger hver enkelt aksje. Aksjer fra samme kjøp med lik
             skattemessig historikk kan du regne på samlet som én
-            <strong>kjøpstransje</strong>. Kjøper du aksjer hver måned i fem år,
-            har du 60 transjer. For hver av dem må du år for år holde styr på
-            hvor mye skjerming du får, hvor mye utbyttet bruker opp, og hva som
-            er igjen og kan fremføres til neste år. Det blir fort krevende å
-            regne ut alt for hånd. Senere i presentasjonen får du et verktøy som
-            gjør hele regnejobben, og mer, for deg.
+            <strong>kjøpstransje</strong>. Kjøper du aksjer gjennom ESPP to
+            ganger i året i fem år, har du 10 transjer. For hver av dem må du år
+            for år holde styr på hvor mye skjerming du får, hvor mye utbyttet
+            bruker opp, og hva som er igjen og kan fremføres til neste år. Det
+            blir fort krevende å regne ut alt for hånd. Senere i presentasjonen
+            får du et verktøy som gjør hele regnejobben, og mer, for deg.
           </p>
           <p>
             La oss først se på ett kjøp. For ESPP-aksjer er inngangsverdien
@@ -1397,17 +1105,11 @@
             kjøpskostnader. Bruk ikke den rabatterte kjøpsprisen, for rabatten
             er allerede beskattet som lønn.
           </p>
-          <div class="formula-band">
-            <span>Inngangsverdi + fremført skjerming</span
-            ><i data-lucide="equal" aria-hidden="true"></i
-            ><strong>Skjermingsgrunnlag</strong>
-          </div>
-          <div class="formula-band">
-            <span>Skjermingsgrunnlag</span
-            ><i data-lucide="x" aria-hidden="true"></i
-            ><span>Årets skjermingsrente</span
-            ><i data-lucide="equal" aria-hidden="true"></i
-            ><strong>Årets skjerming</strong>
+          <div class="shielding-formulas">
+            <strong>Skjermingsgrunnlag</strong>
+            <span>= Inngangsverdi + fremført skjerming</span>
+            <strong>Årets skjerming</strong>
+            <span>= Skjermingsgrunnlag × årets skjermingsrente</span>
           </div>
           <p>
             Årets skjerming og fremført skjerming fra tidligere år utgjør
@@ -1427,7 +1129,7 @@
               Av 10 000 kr i utbytte blir da 4 960 kr skattepliktig. Med 37,84 %
               eksempelskatt blir norsk skatt omtrent
               <strong>1 877 kr i stedet for 3 784 kr: 1 907 kr spart</strong>.
-              Dette viser bare norsk skatt før eventuelt kredittfradrag;
+              Dette viser bare norsk skatt før eventuelt kreditfradrag;
               utenlandsk kildeskatt er ikke med.
             </p>
           </div>
@@ -1648,13 +1350,175 @@
 
         <section
           class="chapter"
+          id="kreditfradrag"
+          data-chapter
+          data-title="Kreditfradrag"
+          aria-labelledby="title-kreditfradrag"
+        >
+          <div class="chapter-eyebrow">
+            <span class="section-number">10 / DOBBELTBESKATNING</span
+            ><span class="quiet-tag">NORGE</span>
+          </div>
+          <h2 class="chapter-title" id="title-kreditfradrag" tabindex="-1">
+            Skatt betalt ute. <br />Fradrag i norsk skatt.
+          </h2>
+          <div class="notice">
+            <i data-lucide="circle-alert" aria-hidden="true"></i>
+            <p>
+              <strong>NB! Retten til kreditfradrag er ikke avklart.</strong>
+              Vi kan søke om fritak fra irsk kildeskatt med skjema V2A. Den 29.
+              desember 2026 sendte jeg en formell forespørsel til Skatteetaten
+              for å få avklart om denne muligheten i seg selv påvirker retten
+              til kreditfradrag i Norge. Jeg oppdaterer presentasjonen når jeg
+              får svar. Inntil videre lener jeg mot at vi ikke har rett på
+              kreditfradrag, og da kan vi se bort fra denne sliden og alt som
+              handler om kreditfradrag
+            </p>
+          </div>
+          <p class="lede">
+            Utbytte fra utenlandske aksjer skal oppgis i Norge, selv om det
+            allerede er trukket skatt i utlandet. Kreditfradrag skal motvirke at
+            samme inntekt beskattes to ganger. Hvis du har rett til fradraget,
+            kan du kreve at utenlandsk skatt trekkes fra den norske skatten på
+            inntekten. For utbytte fra Accenture er det den irske kildeskatten
+            som er aktuell. Tre begrensninger avgjør hvor stort fradraget i så
+            fall kan bli.
+          </p>
+          <div class="two-column">
+            <div>
+              <h3>Tre begrensninger å kjenne</h3>
+              <ol class="explanation-list">
+                <li>
+                  <span>01</span>
+                  <div>
+                    <h4>Faktisk betalt utenlandsk skatt</h4>
+                    <p>
+                      Du må kunne dokumentere inntekten og skatten. Har du ikke
+                      betalt kildeskatt, er det ikke noe slikt trekk å kreve
+                      kreditfradrag for.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div>
+                    <h4>Skatteavtalen</h4>
+                    <p>
+                      Selv om det trekkes 25 % kildeskatt til Irland, bestemmes
+                      øvre grense for kreditfradraget av skatteavtalen med
+                      landet inntekten kommer fra. For en privat aksjonær bosatt
+                      i Norge setter avtalen med Irland grensen til 15 % av
+                      brutto utbytte.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span>03</span>
+                  <div>
+                    <h4>Norsk skatt på inntekten</h4>
+                    <p>
+                      Du kan aldri bruke mer kreditfradrag for året enn den
+                      norske skatten på den samme inntekten før kreditfradrag,
+                      uansett hvor mye skatt du har betalt i utlandet. Er norsk
+                      skatt på utbyttet 1 000 kr, er dette også taket for
+                      kreditfradraget, selv om Irland har trukket 2 500 kr. Full
+                      skjerming kan gi null norsk skatt og dermed null
+                      kreditfradrag å bruke det året.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <div class="worked-example">
+              <span class="mono"
+                >REGNEEKSEMPEL / IKKE ET LØFTE OM REFUSJON</span
+              >
+              <p>
+                Her antar vi ingen skjerming og 37,84 % norsk skatt, altså 3 784
+                kr før kreditfradrag. Satsene er kun til illustrasjon.
+              </p>
+              <dl class="calculation-list">
+                <div>
+                  <dt>Brutto utbytte</dt>
+                  <dd>10 000 kr</dd>
+                </div>
+                <div>
+                  <dt>Irsk kildeskatt i eksempelet, 25 %</dt>
+                  <dd>2 500 kr</dd>
+                </div>
+                <div>
+                  <dt>Eksemplets avtalegrense, 15 %</dt>
+                  <dd>1 500 kr</dd>
+                </div>
+                <div class="calculation-total">
+                  <dt>Mulig kreditfradrag</dt>
+                  <dd>Inntil 1 500 kr</dd>
+                </div>
+              </dl>
+              <p>
+                Med 1 500 kr i anvendt kreditfradrag blir norsk skatt 3 784 − 1
+                500 =
+                <strong>2 284 kr</strong>. Etter irsk og norsk skatt beholder du
+                10 000 − 2 500 − 2 284 = <strong>5 216 kr</strong>. Det faktiske
+                kreditfradraget kan være lavere.
+              </p>
+            </div>
+          </div>
+          <div class="notice">
+            <i data-lucide="circle-alert" aria-hidden="true"></i>
+            <p>
+              <strong>Fradrag i skatten, ikke i utbyttet.</strong> Skjerming
+              reduserer skattegrunnlaget. Kreditfradrag reduserer selve den
+              norske skatten innenfor gjeldende grenser.
+            </p>
+          </div>
+          <a
+            class="document-link video-link"
+            href="https://www.youtube.com/watch?v=VzX4a1A9XNQ"
+            target="_blank"
+            rel="noopener"
+            ><i data-lucide="circle-play" aria-hidden="true"></i
+            ><span
+              >Se video om kreditfradrag<small
+                >Praktisk gjennomgang · YouTube · åpnes i ny fane</small
+              ></span
+            ><i data-lucide="arrow-up-right" aria-hidden="true"></i
+          ></a>
+          <details>
+            <summary>Hvor i skattemeldingen?</summary>
+            <p>
+              Se etter utenlandske aksjer, utbytte og «Metode ved
+              dobbeltbeskatning» / «Kreditfradrag». Bruk brutto utbytte som
+              grunnlag for avtalegrensen. Oppgi dokumentert betalt kildeskatt
+              slik skjemaet ber om. Kontroller beregningen og ikke bare kopier
+              tidligere skjermbilder.
+            </p>
+            <p>
+              Ubenyttet kreditfradrag kan ha egne regler om fremføring. Det er
+              ikke det samme som fremført skjerming.
+            </p>
+          </details>
+          <a class="text-link" href="#spareeksempler" data-nav
+            >Se sju eksempler på spart skatt <i data-lucide="arrow-up-right"></i
+          ></a>
+          <div class="takeaway">
+            <span>TA MED DEG</span>
+            <p>
+              Ikke regn 15 % som en ubetinget utbetaling fra Norge.
+              Dokumentasjon, skatteavtale og norsk skatt setter rammene.
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="chapter"
           id="acn-skatt"
           data-chapter
           data-title="ACN Skatt"
           aria-labelledby="title-acn-skatt"
         >
           <div class="chapter-eyebrow">
-            <span class="section-number">12 / FRA TEORI TIL PRAKSIS</span
+            <span class="section-number">11 / FRA TEORI TIL PRAKSIS</span
             ><span class="quiet-tag">ACN SKATT</span>
           </div>
           <h2 class="chapter-title" id="title-acn-skatt" tabindex="-1">
@@ -1748,7 +1612,7 @@
           aria-labelledby="title-regnearket"
         >
           <div class="chapter-eyebrow">
-            <span class="section-number">13 / EXCEL</span
+            <span class="section-number">12 / EXCEL</span
             ><span class="quiet-tag">TIDLIGERE VERSJON</span>
           </div>
           <h2 class="chapter-title" id="title-regnearket" tabindex="-1">
@@ -1884,6 +1748,149 @@
 
         <section
           class="chapter"
+          id="w8ben"
+          data-chapter
+          data-title="W-8 BEN"
+          aria-labelledby="title-w8ben"
+        >
+          <div class="chapter-eyebrow">
+            <span class="section-number">13 / DOKUMENTASJON</span
+            ><span class="quiet-tag">USA</span>
+          </div>
+          <h2 class="chapter-title" id="title-w8ben" tabindex="-1">
+            Fortell megleren <br />hvem du er.
+          </h2>
+          <p class="lede">
+            W-8 BEN dokumenterer overfor UBS og amerikanske skattemyndigheter at
+            du er en ikke-amerikansk person. Vi fyller det ut for å bekrefte
+            skattestatusen vår og unngå unødvendig amerikansk kildeskatt på
+            Accenture-utbyttet. Skjemaet fylles ut og signeres digitalt inne på
+            UBS sine sider.
+          </p>
+          <div class="two-column">
+            <div>
+              <h3>Start hos UBS</h3>
+              <ol class="numbered-list">
+                <li>
+                  Logg inn i UBS-portalen via den gjeldende veiledningen i
+                  MyHoldings.
+                </li>
+                <li>
+                  Ved innlogging dukker det typisk opp et dialogvindu når du må
+                  fylle ut eller fornye W-8 BEN. Hvis ikke, finn
+                  skattedokumentasjonen og sjekk om skjemaet er registrert og
+                  gyldig.
+                </li>
+                <li>
+                  Fyll ut eller forny digitalt når UBS ber om det. Skjemaet
+                  leveres til megleren, ikke direkte til IRS.
+                </li>
+                <li>
+                  Kontroller status etter innsending og meld fra ved endret
+                  bosted eller skattestatus.
+                </li>
+              </ol>
+              <a
+                class="document-link"
+                href="assets/w-8-ben.pdf"
+                target="_blank"
+                rel="noopener"
+                ><i data-lucide="file-text"></i
+                ><span
+                  >Se W-8 BEN-skjemaet (PDF)<small
+                    >Fyll ut skjemaet hos UBS, ikke i PDF-en.</small
+                  ></span
+                ><i data-lucide="arrow-up-right"></i
+              ></a>
+              <a
+                class="document-link"
+                href="https://www.irs.gov/instructions/iw8ben"
+                target="_blank"
+                rel="noopener"
+                ><i data-lucide="book-open"></i
+                ><span
+                  >Utfyllingsveiledning for W-8 BEN<small
+                    >Offisiell veiledning fra IRS · Engelsk</small
+                  ></span
+                ><i data-lucide="arrow-up-right"></i
+              ></a>
+            </div>
+            <div class="document-explainer">
+              <span class="document-label">DOKUMENT 01 / USA</span>
+              <h3>W-8 BEN</h3>
+              <p>Certificate of Foreign Status<br />of Beneficial Owner</p>
+              <dl class="data-list">
+                <div>
+                  <dt>Hvor?</dt>
+                  <dd>UBS-portalen</dd>
+                </div>
+                <div>
+                  <dt>Pris</dt>
+                  <dd>Normalt gratis</dd>
+                </div>
+                <div>
+                  <dt>Gyldighet</dt>
+                  <dd>Normalt ut tredje kalenderår etter signering*</dd>
+                </div>
+                <div>
+                  <dt>Ikke det samme som</dt>
+                  <dd>Irsk fritak / V2A</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+          <details open>
+            <summary>Hva svarer du i feltene?</summary>
+            <p>
+              Oppgi korrekt navn, adresse, fødselsdato, statsborgerskap og
+              skattemessig bosted. For deg som er skattemessig bosatt i Norge,
+              ikke er en amerikansk skattepliktig person og ikke har amerikansk
+              skattenummer, er dette de typiske svarene:
+            </p>
+            <ul class="plain-list">
+              <li>
+                <strong>«US tax payer ID»:</strong> Svar «nei», eller la feltet
+                stå blankt hvis løsningen tillater det, når du ikke har et
+                amerikansk skattenummer.
+              </li>
+              <li>
+                <strong>SSN (linje 5):</strong> Har du ikke et amerikansk Social
+                Security Number, hopper du over feltet. Norsk fødselsnummer skal
+                ikke føres her.
+              </li>
+              <li>
+                <strong>FTIN (linje 6a):</strong> Utenlandsk skattenummer er
+                normalt ditt norske fødselsnummer, eventuelt D-nummer hvis det
+                er ditt norske skattenummer.
+              </li>
+              <li>
+                <strong>«Would you like to claim a tax treaty?»:</strong>
+                Svar «ja» og velg Norge som bostedsland når du har rett til
+                skatteavtalefordelene som skattemessig bosatt i Norge. Norge og
+                USA har en skatteavtale.
+              </li>
+            </ul>
+            <p>
+              Svar alltid etter din faktiske situasjon, også om bindinger til
+              USA. Følg UBS- og IRS-veiledningen hvis forholdene dine avviker
+              fra eksemplene. Amerikanske skattepliktige personer skal normalt
+              ikke bruke W-8 BEN.
+            </p>
+          </details>
+          <p class="source-note">
+            *Endrede forhold kan gjøre skjemaet ugyldig tidligere.
+          </p>
+          <div class="takeaway">
+            <span>TA MED DEG</span>
+            <p>
+              Sjekk dokumentstatusen hos UBS. Et gyldig W-8 BEN fjerner ikke
+              irsk kildeskatt og fritar deg ikke fra norsk skatt.
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="chapter"
           id="v2a"
           data-chapter
           data-title="V2A og lønnsomhet"
@@ -1898,13 +1905,13 @@
           </h2>
           <p class="lede">
             V2A er en irsk erklæring for privatpersoner som er skattemessig
-            bosatt utenfor Irland. <strong>Skjemaet er gyldig i 5 år.</strong>
-            V2A dokumenterer at du har rett til fritak for irsk kildeskatt på
-            utbytte (DWT — Dividend Withholding Tax). Som aksjonær bosatt i
-            Norge trenger du ikke betale denne skatten når vilkårene for fritak
-            er oppfylt. Med godkjent og registrert V2A kan den irske
-            kildeskatten på Accenture-utbyttet gå fra
-            <strong>25 % til 0 %</strong>.
+            bosatt utenfor Irland. Skjemaet er gyldig i 5 år og koster
+            <strong>$500</strong> å få behandlet. V2A dokumenterer at du har
+            rett til fritak for irsk kildeskatt på utbytte (DWT — Dividend
+            Withholding Tax). Som aksjonær bosatt i Norge trenger du ikke betale
+            denne skatten når vilkårene for fritak er oppfylt. Med godkjent og
+            registrert V2A vil den irske kildeskatten på Accenture-utbyttet gå
+            fra <strong>25 % til 0 %</strong>.
           </p>
           <div class="two-column">
             <div>
@@ -1996,7 +2003,7 @@
                   >netto skattebesparelse med V2A skal dekke
                   engangsgebyret</strong
                 >. Vi sammenligner med samme utbytte uten V2A, etter eventuelt
-                kredittfradrag.
+                kreditfradrag.
               </p>
               <p class="break-even-intro">
                 Ved break-even går du i null etter gebyret. Over grensen lønner
@@ -2007,29 +2014,29 @@
                 <h4>Hva betyr «netto spart skatt»?</h4>
                 <p>
                   Feltet angir hvor stor del av brutto utbytte du sparer med
-                  V2A, etter at vi trekker fra kredittfradraget du ellers ville
+                  V2A, etter at vi trekker fra kreditfradraget du ellers ville
                   ha brukt i Norge:
                 </p>
                 <ul class="plain-list">
                   <li>
                     <strong>Uten skjerming: 10 prosentpoeng.</strong>
                     Når du kan utnytte hele skatteavtalegrensen på 15 % som
-                    kredittfradrag, blir netto besparelse
+                    kreditfradrag, blir netto besparelse
                     <strong>25 − 15 = 10 prosentpoeng</strong>. V2A fjerner den
                     irske kildeskatten på 25 %, men samtidig faller
-                    kredittfradraget bort.
+                    kreditfradraget bort.
                   </li>
                   <li>
                     <strong>Full skjerming: 25 prosentpoeng.</strong>
                     Når skjermingen dekker hele utbyttet, er norsk skatt null.
-                    Da får du heller ikke brukt kredittfradrag for den irske
+                    Da får du heller ikke brukt kreditfradrag for den irske
                     kildeskatten. Med V2A sparer du derfor hele beløpet:
                     <strong>25 − 0 = 25 prosentpoeng</strong>.
                   </li>
                 </ul>
                 <p>
                   Ved delvis skjerming kan besparelsen ligge mellom 10 og 25
-                  prosentpoeng, avhengig av hvor mye kredittfradrag du faktisk
+                  prosentpoeng, avhengig av hvor mye kreditfradrag du faktisk
                   kan bruke.
                 </p>
               </div>
@@ -2120,7 +2127,7 @@
                   For å regne med 25 prosentpoeng må full skjerming gjelde
                   gjennom hele perioden. Eksempelet ser bort fra alternativ
                   refusjon fra Irland og eventuell senere bruk av fremført
-                  kredittfradrag.
+                  kreditfradrag.
                 </p>
               </details>
             </div>
@@ -2173,7 +2180,7 @@
           <p class="lede">
             Her får du 10 000 kr i brutto utbytte i alle sju tilfellene.
             Forskjellen er amerikansk og irsk kildeskatt, tilgjengelig skjerming
-            og kredittfradrag. Første rad er et hypotetisk utgangspunkt uten
+            og kreditfradrag. Første rad er et hypotetisk utgangspunkt uten
             tiltak*. Beløpene er før gebyrer og eventuell refusjon av
             kildeskatt.
           </p>
@@ -2187,7 +2194,7 @@
                 <th scope="col">Brutto utbytte</th>
                 <th scope="col">Amerikansk kildeskatt*</th>
                 <th scope="col">Irsk kildeskatt</th>
-                <th scope="col">Norsk skatt etter kredittfradrag</th>
+                <th scope="col">Norsk skatt etter kreditfradrag</th>
                 <th scope="col">Igjen til deg</th>
                 <th scope="col">Spart mot første rad*</th>
               </tr>
@@ -2201,7 +2208,7 @@
               >
                 <th scope="row">
                   Uten noen tiltak*<small
-                    >Uten W-8 BEN, V2A, skjerming eller krevd kredittfradrag.
+                    >Uten W-8 BEN, V2A, skjerming eller krevd kreditfradrag.
                     Antar 30 % amerikansk kildeskatt.</small
                   >
                 </th>
@@ -2221,7 +2228,7 @@
                   2 500 kr
                 </td>
                 <td
-                  data-label="Norsk skatt etter kredittfradrag"
+                  data-label="Norsk skatt etter kreditfradrag"
                   data-scenario-field="domesticAfterCredit"
                 >
                   3 784 kr
@@ -2243,8 +2250,8 @@
               >
                 <th scope="row">
                   W-8 BEN alene<small
-                    >Ingen skjerming. Kredittfradrag kreves ikke. Norsk skatt
-                    før kredittfradrag:
+                    >Ingen skjerming. Kreditfradrag kreves ikke. Norsk skatt før
+                    kreditfradrag:
                     <span data-scenario-field="norwegianTax">3 784 kr</span
                     >.</small
                   >
@@ -2265,7 +2272,7 @@
                   2 500 kr
                 </td>
                 <td
-                  data-label="Norsk skatt etter kredittfradrag"
+                  data-label="Norsk skatt etter kreditfradrag"
                   data-scenario-field="domesticAfterCredit"
                 >
                   3 784 kr
@@ -2282,8 +2289,8 @@
               </tr>
               <tr data-shielding="0" data-irish-rate="25">
                 <th scope="row">
-                  Med kredittfradrag<small
-                    >Ingen skjerming. Kredittfradrag:
+                  Med kreditfradrag<small
+                    >Ingen skjerming. Kreditfradrag:
                     <span data-scenario-field="credit">1 500 kr</span>.</small
                   >
                 </th>
@@ -2303,7 +2310,7 @@
                   2 500 kr
                 </td>
                 <td
-                  data-label="Norsk skatt etter kredittfradrag"
+                  data-label="Norsk skatt etter kreditfradrag"
                   data-scenario-field="domesticAfterCredit"
                 >
                   2 284 kr
@@ -2320,9 +2327,9 @@
               </tr>
               <tr data-shielding="8000" data-irish-rate="25">
                 <th scope="row">
-                  Med kredittfradrag + 80 % skjerming<small
-                    >8 000 kr skjerming. Norsk skatt før kredittfradrag og
-                    anvendt kredittfradrag:
+                  Med kreditfradrag + 80 % skjerming<small
+                    >8 000 kr skjerming. Norsk skatt før kreditfradrag og
+                    anvendt kreditfradrag:
                     <span data-scenario-field="credit">757 kr</span>.</small
                   >
                 </th>
@@ -2342,7 +2349,7 @@
                   2 500 kr
                 </td>
                 <td
-                  data-label="Norsk skatt etter kredittfradrag"
+                  data-label="Norsk skatt etter kreditfradrag"
                   data-scenario-field="domesticAfterCredit"
                 >
                   0 kr
@@ -2359,8 +2366,8 @@
               </tr>
               <tr data-shielding="10000" data-irish-rate="25">
                 <th scope="row">
-                  Med kredittfradrag + full skjerming<small
-                    >10 000 kr skjerming. Norsk skatt og anvendt kredittfradrag:
+                  Med kreditfradrag + full skjerming<small
+                    >10 000 kr skjerming. Norsk skatt og anvendt kreditfradrag:
                     <span data-scenario-field="credit">0 kr</span>.</small
                   >
                 </th>
@@ -2380,7 +2387,7 @@
                   2 500 kr
                 </td>
                 <td
-                  data-label="Norsk skatt etter kredittfradrag"
+                  data-label="Norsk skatt etter kreditfradrag"
                   data-scenario-field="domesticAfterCredit"
                 >
                   0 kr
@@ -2399,7 +2406,7 @@
                 <th scope="row">
                   Med V2A, uten skjerming<small
                     >Irsk fritak er registrert. Ingen utenlandsk skatt å kreve
-                    kredittfradrag for.</small
+                    kreditfradrag for.</small
                   >
                 </th>
                 <td data-label="Brutto utbytte" data-scenario-field="gross">
@@ -2418,7 +2425,7 @@
                   0 kr
                 </td>
                 <td
-                  data-label="Norsk skatt etter kredittfradrag"
+                  data-label="Norsk skatt etter kreditfradrag"
                   data-scenario-field="domesticAfterCredit"
                 >
                   3 784 kr
@@ -2455,7 +2462,7 @@
                   0 kr
                 </td>
                 <td
-                  data-label="Norsk skatt etter kredittfradrag"
+                  data-label="Norsk skatt etter kreditfradrag"
                   data-scenario-field="domesticAfterCredit"
                 >
                   0 kr
@@ -2475,22 +2482,21 @@
           <p class="source-note" id="us-withholding-assumption">
             <strong>*Regneantakelse, ikke bekreftet UBS-praksis:</strong> Første
             rad antar 30 % amerikansk kildeskatt i tillegg til 25 % irsk
-            kildeskatt, begge av brutto utbytte. Verken kredittfradrag,
-            skjerming eller refusjon er med i denne raden. Om amerikansk
-            kildeskatt faktisk gjelder dette irske utbyttet, satsen og
-            samspillet med irsk kildeskatt må bekreftes med UBS. «Spart»
-            sammenligner med dette hypotetiske utgangspunktet, ikke en garantert
-            besparelse.
+            kildeskatt, begge av brutto utbytte. Verken kreditfradrag, skjerming
+            eller refusjon er med i denne raden. Om amerikansk kildeskatt
+            faktisk gjelder dette irske utbyttet, satsen og samspillet med irsk
+            kildeskatt må bekreftes med UBS. «Spart» sammenligner med dette
+            hypotetiske utgangspunktet, ikke en garantert besparelse.
           </p>
           <div class="two-column compact">
             <div>
               <h3>Hvorfor gir 80 og 100 % samme netto?</h3>
               <p>
                 Med 80 % skjerming er norsk skatt 2 000 × 37,84 % = 756,80 kr.
-                Kredittfradraget stopper på samme beløp, ikke 1 500 kr. Norsk
+                Kreditfradraget stopper på samme beløp, ikke 1 500 kr. Norsk
                 skatt blir null, men den irske kildeskatten på 2 500 kr blir
-                stående. Mer skjerming gir da lavere anvendt kredittfradrag,
-                ikke en norsk kontantrefusjon.
+                stående. Mer skjerming gir da lavere anvendt kreditfradrag, ikke
+                en norsk kontantrefusjon.
               </p>
             </div>
             <div>
@@ -2509,16 +2515,16 @@
               Etter første rad forutsettes gyldig W-8 BEN og 0 % amerikansk
               kildeskatt. Irsk kildeskatt er 25 %, eller 0 % når V2A-fritaket er
               på plass. Norsk effektiv eksempelsats er 22 % × 1,72 = 37,84 % av
-              utbytte etter skjerming. Avtalegrensen for kredittfradrag settes
+              utbytte etter skjerming. Avtalegrensen for kreditfradrag settes
               til 15 % av brutto utbytte.
             </p>
             <p>
-              Dette er en isolert, forenklet beregning: når kredittfradrag
+              Dette er en isolert, forenklet beregning: når kreditfradrag
               kreves, settes det til det laveste av faktisk irsk skatt,
               avtalegrensen og norsk skatt på dette utbyttet. Andre inntekter,
-              fradrag og den samlede rammen for kredittfradrag kan endre
+              fradrag og den samlede rammen for kreditfradrag kan endre
               resultatet. Ingen irsk eller amerikansk refusjon eller verdi av
-              fremført kredittfradrag er tatt med. Skjerming forutsettes
+              fremført kreditfradrag er tatt med. Skjerming forutsettes
               tilgjengelig på de aktuelle aksjene; du kan ikke velge å hoppe
               over skjerming som skal brukes.
             </p>
@@ -2534,7 +2540,7 @@
           <div class="takeaway">
             <span>TA MED DEG</span>
             <p>
-              Kredittfradrag og skjerming kan spare norsk skatt. Registrert irsk
+              Kreditfradrag og skjerming kan spare norsk skatt. Registrert irsk
               fritak kan i tillegg fjerne kildeskatten. Sammenlign besparelsen
               med kostnaden, og ikke tell det samme fradraget to ganger.
             </p>
@@ -2593,7 +2599,11 @@
                 flere aksjer. Avklar tilgjengelighet og vilkår direkte med UBS.
               </p>
               <ul class="plain-list">
-                <li>Originalguiden beskriver oppsett via telefon til UBS.</li>
+                <li>
+                  For at utbytte skal reinvesteres, må du ringe til UBS.
+                  Undertegnede har ikke gjort dette selv enda, men vil oppdatere
+                  erfaringer her når gjort.
+                </li>
                 <li>Nye kjøp skaper nye transjer og inngangsverdier.</li>
                 <li>
                   MyHoldings kan vise mindre enn den fulle UBS-beholdningen.
@@ -2853,7 +2863,7 @@
                 ></label
               ><label
                 ><input type="checkbox" data-check="shielding" /><span
-                  ><strong>Jeg har ført anvendt skjerming separat</strong
+                  ><strong>Jeg har anvendt skjerming og ført dette</strong
                   ><span
                     >Beregnet per aksje, med riktig skjermingsrente og historikk
                     fra tidligere år.</span
@@ -2863,7 +2873,7 @@
                 ><input type="checkbox" data-check="foreign-tax" /><span
                   ><strong>Jeg har vurdert utenlandsk skatt</strong
                   ><span
-                    >Dokumentert kildeskatt, kredittfradrag og eventuell
+                    >Dokumentert kildeskatt, kreditfradrag og eventuell
                     V2A-status.</span
                   ></span
                 ></label
@@ -3240,11 +3250,11 @@
               ></a>
             </div>
             <div class="quiz-question" data-quiz-question>
-              <span class="mono">KREDITTFRADRAG</span>
+              <span class="mono">KREDITFRADRAG</span>
               <h3 tabindex="-1">
                 Brutto utbytte er 10 000 kr, irsk kildeskatt 25 %, avtalegrensen
-                15 % og norsk skatt før kredittfradrag 3 784 kr. Hva er
-                maksimalt kredittfradrag i dette forenklede eksempelet?
+                15 % og norsk skatt før kreditfradrag 3 784 kr. Hva er maksimalt
+                kreditfradrag i dette forenklede eksempelet?
               </h3>
               <div
                 class="answer-options"
@@ -3264,14 +3274,14 @@
               <p class="quiz-explanation" data-feedback aria-live="polite">
                 <strong data-quiz-verdict></strong>Det laveste av betalt irsk
                 skatt (2 500), avtalegrensen (1 500) og norsk skatt (3 784) er 1
-                500 kr. Kredittfradraget reduserer norsk skatt, ikke brutto
+                500 kr. Kreditfradraget reduserer norsk skatt, ikke brutto
                 utbytte.
               </p>
               <a
                 class="text-link quiz-topic-link"
-                href="#kredittfradrag"
+                href="#kreditfradrag"
                 data-nav
-                >Repetér kredittfradraget <i data-lucide="arrow-up-right"></i
+                >Repetér kreditfradraget <i data-lucide="arrow-up-right"></i
               ></a>
             </div>
             <div class="quiz-question" data-quiz-question>
@@ -3394,7 +3404,7 @@
                 <strong data-quiz-verdict></strong>Besparelsen avhenger av
                 antall aksjer, utbytte og eiertid innenfor fritaksperioden.
                 Fremtidige kjøp kan derfor ha betydning. Vei spart kildeskatt
-                mot gebyret; skjerming og mulig kredittfradrag påvirker
+                mot gebyret; skjerming og mulig kreditfradrag påvirker
                 nettobesparelsen. Aksjekursen i seg selv inngår ikke direkte i
                 dette regnestykket.
               </p>
@@ -3428,8 +3438,8 @@
                 BEN 0 % amerikansk kildeskatt, mens 25 % irsk kildeskatt uten
                 V2A utgjør 2 500 kr. Norsk skatt blir null med full skjerming,
                 så du sitter igjen med 7 500 kr før eventuell refusjon og
-                gebyrer. Kredittfradrag gir ikke en norsk kontantrefusjon når
-                det ikke er norsk skatt å trekke fra her.
+                gebyrer. Kreditfradrag gir ikke en norsk kontantrefusjon når det
+                ikke er norsk skatt å trekke fra her.
               </p>
               <a
                 class="text-link quiz-topic-link"
@@ -3649,7 +3659,13 @@
             TL;DR. Dette tar du med deg.
           </h2>
           <p class="lede">
-            Husk forskjellene, behold historikken og kontroller dine egne tall.
+            <a href="https://acnskatt.app/" target="_blank" rel="noopener"
+              >acnskatt.app</a
+            >
+            regner ut alle beløpene du skal føre i skattemeldingen og viser deg
+            hvor du skal føre dem. Unntaket er kreditfradrag, da jeg venter på
+            svar på om vi har rett til det. Får jeg positivt svar, opdateres ACN
+            Skatt.
           </p>
           <ol class="summary-grid">
             <li>
@@ -3684,7 +3700,7 @@
               <h3>To fradrag med ulik virkning</h3>
               <p>
                 Skjermingsfradrag reduserer inntekten du skattlegges for.
-                Kredittfradrag reduserer den norske skatten du betaler, innenfor
+                Kreditfradrag reduserer den norske skatten du betaler, innenfor
                 gjeldende grenser.
               </p>
             </li>
@@ -3772,7 +3788,7 @@
                     href="https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/utland/dobbeltbeskatning/"
                     target="_blank"
                     rel="noopener"
-                    >Dobbeltbeskatning og kredittfradrag<i
+                    >Dobbeltbeskatning og kreditfradrag<i
                       data-lucide="arrow-up-right"
                     ></i
                   ></a>
@@ -3887,7 +3903,7 @@
                 </li>
                 <li>
                   <a href="assets/w-8-ben.pdf" target="_blank" rel="noopener"
-                    >W-8 BEN-veiledning<span class="file-type">PDF</span></a
+                    >W-8 BEN-skjema<span class="file-type">PDF</span></a
                   >
                 </li>
                 <li>
@@ -3928,6 +3944,20 @@
           <details>
             <summary>Innholdshistorikk</summary>
             <dl class="history-list">
+              <div>
+                <dt>31. desember 2026</dt>
+                <dd>
+                  <strong>ACN Skatt erstatter Excel-arket.</strong> Jeg har lagt
+                  inn lenker til <a href="#acn-skatt" data-nav>kapittelet om
+                  ACN Skatt</a> flere steder i presentasjonen.<br /><br />
+                  Ny NB-merknad om kreditfradrag: Jeg er usikker på om
+                  vi har rett til kreditfradrag i Norge når vi kan søke om
+                  fritak fra irsk kildeskatt med skjema V2A. Jeg har bedt
+                  Skatteetaten om en avklaring. Jeg har også endret rekkefølgen
+                  på flere lysbilder, gjort begrepsbruken mer konsekvent,
+                  utvidet ordboken og oppdatert eksempler og forklaringer.
+                </dd>
+              </div>
               <div>
                 <dt>17. november 2026</dt>
                 <dd>
@@ -4021,11 +4051,12 @@
         <p class="nav-group">Fra aksjer til skattemelding</p>
         <a href="#tre-land" data-nav>07 <span>Én aksje. Tre land.</span></a>
         <a href="#skattemeldingen" data-nav>08 <span>Det du skal føre</span></a>
-        <a href="#w8ben" data-nav>09 <span>W-8 BEN</span></a>
-        <a href="#kredittfradrag" data-nav>10 <span>Kredittfradrag</span></a>
-        <a href="#skjerming" data-nav>11 <span>Skjermingsfradrag</span></a>
-        <a href="#acn-skatt" data-nav>12 <span>ACN Skatt</span></a>
-        <a href="#regnearket" data-nav>13 <span>Excel (tidligere)</span></a>
+        <a href="#skjerming" data-nav>09 <span>Skjermingsfradrag</span></a>
+        <a href="#kreditfradrag" data-nav>10 <span>Kreditfradrag</span></a>
+        <a href="#acn-skatt" data-nav>11 <span>ACN Skatt</span></a>
+        <a href="#regnearket" data-nav>12 <span>Excel (tidligere)</span></a>
+        <p class="nav-group">Skjemaer og kildeskatt</p>
+        <a href="#w8ben" data-nav>13 <span>W-8 BEN</span></a>
         <a href="#v2a" data-nav>14 <span>V2A og lønnsomhet</span></a>
         <a href="#spareeksempler" data-nav>15 <span>Hva kan du spare?</span></a>
         <p class="nav-group">Videre med aksjene</p>
@@ -4116,7 +4147,7 @@
           <dt>Dobbeltbeskatning <span>Double taxation</span></dt>
           <dd>
             Når samme inntekt eller formue skattlegges to ganger, for eksempel i
-            to land. Kredittfradrag kan motvirke dette.
+            to land. Kreditfradrag kan motvirke dette.
           </dd>
         </div>
         <div>
@@ -4241,7 +4272,7 @@
         </div>
         <div>
           <dt>
-            Kredittfradrag <span>Credit deduction · Foreign tax credit</span>
+            Kreditfradrag <span>Credit deduction · Foreign tax credit</span>
           </dt>
           <dd>
             Fradrag i norsk skatt for skatt betalt i utlandet på samme inntekt,
@@ -4307,7 +4338,7 @@
           <dt>Skatteavtale <span>Tax treaty</span></dt>
           <dd>
             Avtale mellom land om hvem som kan skattlegge hva. Den kan blant
-            annet begrense hvor mye kildeskatt som gir rett til kredittfradrag.
+            annet begrense hvor mye kildeskatt som gir rett til kreditfradrag.
           </dd>
         </div>
         <div>
@@ -4464,7 +4495,7 @@
       <div class="image-dialog-body">
         <img
           src="assets/aksjer-i-skattemeldingen.png"
-          alt="Kommentert skjermbilde: velg utenlandske aksjer, fyll inn Irland, UBS, Accenture plc, ISIN, beholdning, formue og utbytte. Kredittfradrag legges under dobbeltbeskatning og skjerming under anvendt skjerming."
+          alt="Kommentert skjermbilde: velg utenlandske aksjer, fyll inn Irland, UBS, Accenture plc, ISIN, beholdning, formue og utbytte. Kreditfradrag legges under dobbeltbeskatning og skjerming under anvendt skjerming."
           width="1920"
           height="1080"
         />

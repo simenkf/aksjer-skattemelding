@@ -130,7 +130,7 @@
     "skattemeldingen",
     "tre-land",
     "w8ben",
-    "kredittfradrag",
+    "kreditfradrag",
     "skjerming",
     "skjerming",
     "skjerming",
