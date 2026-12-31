@@ -65,14 +65,11 @@
     const foreignTax = (gross * nonNegative(irishRate)) / 100;
     const usTax = (gross * nonNegative(usRate)) / 100;
     const norwegianTax = (taxable * nonNegative(norwegianRate)) / 100;
+    // The examples assume sufficient credit capacity across total Norwegian income tax.
     const credit = claimCredit
-      ? Math.min(
-          foreignTax,
-          norwegianTax,
-          (gross * nonNegative(treatyRate)) / 100,
-        )
+      ? Math.min(foreignTax, (gross * nonNegative(treatyRate)) / 100)
       : 0;
-    const domesticAfterCredit = norwegianTax - credit;
+    const totalTax = foreignTax + usTax + norwegianTax - credit;
     return {
       gross,
       taxable,
@@ -80,9 +77,8 @@
       usTax,
       norwegianTax,
       credit,
-      domesticAfterCredit,
-      totalTax: foreignTax + usTax + domesticAfterCredit,
-      net: gross - foreignTax - usTax - domesticAfterCredit,
+      totalTax,
+      net: gross - totalTax,
     };
   }
 

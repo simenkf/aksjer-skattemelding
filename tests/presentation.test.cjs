@@ -401,9 +401,11 @@ test("numeric quiz answers agree with the calculation models", () => {
     numericAnswer("SKJERMING / REGN SELV"),
     calculateShielding({ cost: 10000, rate: 3.3, dividend: 100 }).carried,
   );
+  // Chapter 19 still assumes no usable credit in its full-shielding question.
   const scenario = calculateDividendScenario({
     dividend: 10000,
     shielding: 10000,
+    claimCredit: false,
   });
   assert.equal(numericAnswer("SPAREEKSEMPLENE"), scenario.net);
   const sale = calculateSale(
@@ -602,26 +604,30 @@ test("dividend scenarios distinguish no claim from treaty-limited credit", () =>
   assert.ok(Math.abs(credited.net - baseline.net - 1500) < 0.001);
 });
 
-test("80 percent shielding caps current credit at the remaining Norwegian tax", () => {
-  const result = calculateDividendScenario({
-    dividend: 10000,
-    shielding: 8000,
-  });
-  assert.ok(Math.abs(result.norwegianTax - 756.8) < 0.001);
-  assert.equal(result.credit, result.norwegianTax);
-  assert.equal(result.domesticAfterCredit, 0);
-  assert.equal(result.net, 7500);
+test("shielding reduces dividend tax without changing the assumed credit or V2A saving", () => {
+  for (const [shielding, tax, net] of [
+    [0, 3784, 5216],
+    [8000, 756.8, 8243.2],
+    [10000, 0, 9000],
+  ]) {
+    const inputs = { dividend: 10000, shielding };
+    const result = calculateDividendScenario(inputs);
+    assert.ok(Math.abs(result.norwegianTax - tax) < 0.001);
+    assert.equal(result.credit, 1500);
+    assert.equal(result.net, net);
+    const exempt = calculateDividendScenario({ ...inputs, irishRate: 0 });
+    assert.equal(exempt.net - result.net, 1000);
+  }
 });
 
-test("full shielding cannot turn credit into a current cash refund", () => {
+test("credit cannot exceed actual Irish withholding even with full shielding", () => {
   const result = calculateDividendScenario({
     dividend: 10000,
     shielding: 10000,
+    irishRate: 10,
   });
-  assert.equal(result.norwegianTax, 0);
-  assert.equal(result.credit, 0);
-  assert.equal(result.totalTax, 2500);
-  assert.equal(result.net, 7500);
+  assert.equal(result.credit, 1000);
+  assert.equal(result.net, 10000);
 });
 
 test("V2A scenarios remove foreign withholding but not unshielded Norwegian tax", () => {
