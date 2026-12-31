@@ -14,7 +14,7 @@ The checklist and preferred view are stored locally when browser storage is avai
 
 ## Structure
 
-- [index.html](index.html): semantic chapter content, forms, glossary, and source links. No inline styles or event handlers.
+- [index.html](index.html): semantic chapter content, forms, glossary, and source links. Keep glossary entries in Norwegian alphabetical order. Use the Norwegian Tax Administration’s English terminology where available and include common alternatives (such as “cost basis”) in the searchable text. No inline styles or event handlers.
 - [assets/presentation.css](assets/presentation.css): design tokens, shared components, responsive layouts, reduced motion, and print rules.
 - [assets/presentation.js](assets/presentation.js): navigation, optional storage, dialogs, quizzes, and four pure example calculations.
 - [assets/vendor/lucide.min.js](assets/vendor/lucide.min.js): pinned Lucide 0.468.0, including its license notice.

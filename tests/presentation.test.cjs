@@ -140,7 +140,7 @@ test("the share illustration has exactly one cell per share", () => {
 test("the share introduction explains dividends, appreciation and shareholder influence", () => {
   const shares = normalizeWhitespace(chapterMarkup("grunnlaget"));
   assert.match(shares, /Accenture betaler normalt utbytte fire ganger i\s+året/);
-  assert.match(shares, /I FY27 får du \$1,71 per aksje\. Holder du 200 aksjer blir det \$342 per utbetaling, totalt \$1 368 per år/);
+  assert.match(shares, /I regnskapsåret 2027 \(FY27\) får du \$1,71 per aksje\. Holder du 200 aksjer blir det \$342 per utbetaling, totalt \$1 368 per år/);
   assert.match(shares, /<h4>Verdiøkning<\/h4>/);
   assert.doesNotMatch(shares, /<h4>Verdiendring<\/h4>/);
   assert.match(shares, /Først når du selger, realiseres gevinsten/);
@@ -177,12 +177,12 @@ test("the tax-return introduction owns the explanation and all six key dates", (
 test("the W-8 BEN chapter explains its purpose, UBS flow and typical Norwegian field answers", () => {
   const w8ben = chapterMarkup("w8ben");
   const text = w8ben.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-  assert.match(text, /unngå unødvendig amerikansk skattetrekk på Accenture-utbyttet/);
+  assert.match(text, /unngå unødvendig amerikansk kildeskatt på Accenture-utbyttet/);
   assert.match(text, /fylles ut og signeres digitalt inne på UBS sine sider/);
   const steps = w8ben.match(/<ol class="numbered-list">([\s\S]*?)<\/ol>/)[1];
   const secondStep = [...steps.matchAll(/<li>([\s\S]*?)<\/li>/g)][1][1];
   assert.match(secondStep, /dialogvindu/);
-  assert.match(text, /Skjemaet leveres til broker, ikke direkte til IRS/);
+  assert.match(text, /Skjemaet leveres til megleren, ikke direkte til IRS/);
   const fields = w8ben.match(/<ul class="plain-list">([\s\S]*?)<\/ul>/)[1];
   assert.equal([...fields.matchAll(/<li>/g)].length, 4);
   assert.match(text, /«US tax payer ID»: Svar «nei», eller la feltet stå blankt/);
@@ -263,7 +263,7 @@ test("the V2A chapter restores the processing steps and physical original requir
       "Attn: eCerts – Accenture",
     ],
   );
-  assert.match(text, /kontroller trekket på senere utbytteutbetalinger hos UBS/);
+  assert.match(text, /kontroller kildeskatten på senere utbytteutbetalinger hos UBS/);
   assert.doesNotMatch(text, /ikke ferdig verifisert/);
 });
 
@@ -390,6 +390,10 @@ test("numeric quiz answers agree with the calculation models", () => {
   assert.equal(numericAnswer("ESPP / INNGANGSVERDI"), 85 + 15);
   assert.equal(numericAnswer("FORMUE"), 100 * 200);
   assert.equal(
+    numericAnswer("BRUTTO ELLER NETTO?"),
+    calculateShielding({ cost: 0, carried: 600, rate: 0, dividend: 1000 }).taxable,
+  );
+  assert.equal(
     numericAnswer("KREDITTFRADRAG"),
     calculateDividendScenario({ dividend: 10000 }).credit,
   );
@@ -410,7 +414,7 @@ test("numeric quiz answers agree with the calculation models", () => {
     12,
     1200,
   );
-  assert.equal(numericAnswer("SALG / FIFO"), sale.taxable);
+  assert.equal(numericAnswer("SALG / FIFU"), sale.taxable);
   assert.equal(numericAnswer("SALG / VALUTA"), 100 * 11 - 100 * 10);
   const loss = calculateSale(
     [{ quantity: 1, cost: 1000, shielding: 50 }],
