@@ -138,6 +138,9 @@
     "sjekkliste",
   ];
   let reading = storage.get("espp-reading-mode", false) === true;
+  const present = document.querySelector("#present");
+  const slideDetails = document.querySelector("#slide-details");
+  let presenting = false;
   let current = 0;
 
   function chapterFromHash() {
@@ -174,6 +177,12 @@
 
   function go(index, { focus = true, updateHash = true } = {}) {
     current = Math.max(0, Math.min(chapters.length - 1, index));
+    present.hidden = reading || !chapters[current].querySelector(".slide");
+    if (present.hidden) presenting = false;
+    present.setAttribute("aria-pressed", String(presenting));
+    slideDetails.hidden = !presenting;
+    slideDetails.setAttribute("aria-pressed", "false");
+    document.body.classList.toggle("presenting", presenting);
     chapters.forEach((chapter, position) => {
       chapter.hidden = !reading && position !== current;
     });
@@ -199,10 +208,10 @@
       .querySelector("#reading-mode")
       .setAttribute(
         "aria-label",
-        reading ? "Bytt til presentasjon" : "Bytt til lesevisning",
+        reading ? "Bytt til kapittelvisning" : "Bytt til lesevisning",
       );
     document.querySelector("#reading-label").textContent = reading
-      ? "Presentasjon"
+      ? "Kapittelvisning"
       : "Lesevisning";
     storage.set("espp-reading-mode", reading);
     go(current, { focus: false });
@@ -218,9 +227,60 @@
       if (index >= 0) go(index);
     }
     const opener = event.target.closest("[data-dialog]");
+    if (opener?.dataset.dialog === "tax-demo") showTaxStep("tax-finance");
     if (opener) document.getElementById(opener.dataset.dialog)?.showModal();
     if (event.target.closest("[data-close]"))
       event.target.closest("dialog")?.close();
+  });
+
+  const taxDemo = document.querySelector("#tax-demo");
+  const taxTitle = taxDemo.querySelector("#tax-title");
+  const taxCredit = taxDemo.querySelector("#tax-credit");
+  const taxMore = taxDemo.querySelector("#tax-more");
+  const taxSave = taxDemo.querySelector("#tax-save");
+  const taxClaim = taxDemo.querySelector("#tax-claim");
+
+  function updateTaxActions() {
+    taxSave.disabled = !taxCredit.value;
+    taxDemo.querySelector("#tax-save-hint").hidden = taxSave.disabled;
+    taxDemo.querySelector("#tax-more-hint").hidden = taxMore.disabled;
+  }
+
+  function showTaxStep(id, trigger) {
+    const step = document.getElementById(id);
+    if (id === "tax-finance" || trigger?.id === "tax-apply") {
+      taxMore.disabled = id !== "tax-finance";
+      taxDemo.querySelectorAll("[data-tax-method]").forEach((field) => {
+        field.hidden = !taxMore.disabled;
+      });
+      taxCredit.value = "";
+      updateTaxActions();
+    }
+    if (id === "tax-claim") {
+      const editing = trigger.closest("#tax-result");
+      taxClaim.querySelector("[data-tax-next]").dataset.taxNext =
+        editing ? "tax-result" : "tax-missing";
+    }
+    taxDemo.querySelectorAll(".tax-body").forEach((panel) => {
+      panel.hidden = panel !== step;
+    });
+    taxTitle.textContent = step.dataset.title;
+    taxDemo.scrollTop = 0;
+    if (taxDemo.open) taxTitle.focus();
+    if (id === "tax-card" && trigger.closest("#tax-options, #tax-confirm")) {
+      const target = taxMore.disabled ? taxCredit : taxMore;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "center" });
+    }
+  }
+  taxDemo.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-tax-next]");
+    if (trigger) showTaxStep(trigger.dataset.taxNext, trigger);
+  });
+  taxCredit.addEventListener("change", updateTaxActions);
+  taxClaim.addEventListener("submit", (event) => {
+    event.preventDefault();
+    showTaxStep("tax-result");
   });
 
   document.querySelectorAll("dialog").forEach((dialog) => {
@@ -237,6 +297,16 @@
   document.querySelector(".skip-link").addEventListener("click", (event) => {
     event.preventDefault();
     document.querySelector("main").focus();
+  });
+  present.addEventListener("click", () => {
+    presenting = !presenting;
+    go(current);
+  });
+  slideDetails.addEventListener("click", () => {
+    const showingSlide = document.body.classList.toggle("presenting");
+    slideDetails.setAttribute("aria-pressed", String(!showingSlide));
+    document.querySelector("main").scrollTo({ top: 0 });
+    chapters[current].querySelector("h2").focus({ preventScroll: true });
   });
   document
     .querySelector("#reading-mode")
@@ -278,6 +348,10 @@
     )
       return;
     if (reading) return;
+    if (presenting && event.key.toLowerCase() === "d") {
+      if (!event.repeat) slideDetails.click();
+      return;
+    }
     const direction = {
       ArrowRight: 1,
       PageDown: 1,
@@ -338,6 +412,16 @@
       }),
     }));
     scenarios.forEach(({ row, result }) => {
+      if (row.dataset.chartLabel) {
+        const label = document.createElement("label");
+        const bar = document.createElement("progress");
+        const amount = document.createElement("strong");
+        bar.max = result.gross;
+        bar.value = result.net;
+        amount.textContent = money(result.net);
+        label.append(row.dataset.chartLabel, amount, bar);
+        document.querySelector("#slide-chart").append(label);
+      }
       row.querySelectorAll("[data-scenario-field]").forEach((cell) => {
         cell.textContent = money(
           cell.dataset.scenarioField === "saving"

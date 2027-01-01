@@ -234,7 +234,7 @@ test("the V2A chapter restores the processing steps and physical original requir
   assert.match(text, /bosatt i Norge trenger du ikke betale denne skatten når vilkårene for fritak er oppfylt/);
   assert.match(text, /25 % til 0 %/);
   const introduction = v2a.slice(0, v2a.indexOf('<div class="two-column">'));
-  assert.match(introduction, /<strong>Skjemaet er gyldig i 5 år\.<\/strong>/);
+  assert.match(normalizeWhitespace(introduction), /Skjemaet er gyldig i 5 år\b/);
   const steps = v2a.match(/<ol class="numbered-list">([\s\S]*?)<\/ol>/)[1];
   assert.equal([...steps.matchAll(/<li>/g)].length, 6);
   assert.match(steps, /href="https:\/\/ecerts\.globetax\.com\/"/);
@@ -310,7 +310,12 @@ test("the V2A calculator bases net savings on usable credit, not shielding", () 
   assert.match(text, /15 % av brutto utbytte som kreditfradrag/);
   assert.match(text, /Med V2A: Irland trekker 0 % i kildeskatt/);
   assert.match(text, /25 − 15 = 10 prosentpoeng/);
-  assert.match(text, /samme sats selv om skjermingsfradraget dekker hele utbyttet/);
+  assert.match(text, /Skjermingsfradrag påvirker ikke beregningen/);
+  assert.match(text, /brutto utbytte legges til grunn/);
+  assert.match(
+    text,
+    /mindre enn 15\s*% kreditfradrag[^.]*større enn 10\s*%, inntil fulle 25\s*%/,
+  );
   assert.match(
     v2a,
     /<input\s+type="number"\s+name="saving"\s+aria-describedby="v2a-saving-help"/,
@@ -336,8 +341,8 @@ test("the V2A worked calculation is inside the calculator and collapsed by defau
     assert.match(calculation[1], new RegExp(`id="v2a-calculation-${id}"`));
   }
   assert.match(text, /samlet norsk inntektsskatt som forholdsmessig faller på kategorien «annen utenlandsinntekt»/);
-  assert.match(text, /ser bort fra alternativ refusjon fra Irland/);
-  assert.match(text, /senere bruk av fremført kreditfradrag/);
+  assert.match(text, /Kalkulatoren beregner ikke denne grensen/);
+  assert.match(text, /ser bort fra (?:evt\. )?senere bruk av fremført kreditfradrag/);
   assert.match(
     v2a,
     /name="years"\s+value="5"\s+min="0"\s+max="5"/,

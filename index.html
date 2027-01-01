@@ -49,9 +49,30 @@
         </button>
         <button
           class="view-button"
+          id="present"
+          hidden
+          aria-pressed="false"
+          aria-label="Presentasjon"
+          title="Visuell presentasjon av kapittel 13–15"
+        >
+          <i data-lucide="presentation"></i><span>Presentasjon</span>
+        </button>
+        <button
+          class="view-button"
+          id="slide-details"
+          hidden
+          aria-pressed="false"
+          aria-label="Detaljer"
+          aria-keyshortcuts="D"
+          title="Vis eller skjul detaljer i dette kapitlet (D)"
+        >
+          <i data-lucide="list"></i><span>Detaljer (D)</span>
+        </button>
+        <button
+          class="view-button"
           id="reading-mode"
           aria-pressed="false"
-          title="Bytt mellom lesevisning og presentasjon"
+          title="Bytt mellom lesevisning og kapittelvisning"
         >
           <i data-lucide="book-open"></i
           ><span id="reading-label">Lesevisning</span>
@@ -132,7 +153,7 @@
         <div class="sidebar-bottom">
           <span class="status-dot"></span
           ><span
-            >Faglig grunnlag: mai 2026<br /><span class="muted"
+            >Faglig grunnlag: januar 2027<br /><span class="muted"
               >Kontroller reglene for ditt inntektsår.</span
             ></span
           >
@@ -964,9 +985,11 @@
             gjelder hele inntektsåret.
           </p>
           <p>
-            Finn aksjen under utenlandske aksjer i skattemeldingen, eller legg
-            den til hvis den mangler. Bruk UBS-utskriftene som dokumentasjon, og
-            kontroller alle tre oppgavene også når noe er forhåndsutfylt.
+            Finn <strong>Finans</strong> i skattemeldingen. Der kan
+            aksjesparekontoen din (ASK) stå først. Bla ned til
+            <strong>Aksjer</strong> og velg «Legg til aksjer» hvis aksjen
+            mangler. Bruk UBS-utskriftene som dokumentasjon, og kontroller alle
+            tre oppgavene også når noe er forhåndsutfylt.
           </p>
           <ol class="filing-grid" aria-label="Tre rapporteringsoppgaver">
             <li>
@@ -1094,20 +1117,34 @@
                 Skatteetatens veiledning for feltet.
               </p>
             </div>
-            <button
-              class="screenshot-preview"
-              data-dialog="screenshot-dialog"
-              aria-label="Forstørr det kommenterte eksempelet fra skattemeldingen"
-            >
-              <img
-                src="assets/aksjer-i-skattemeldingen.png"
-                alt="Kommentert eksempel med felter for utenlandske aksjer, utbytte og skjerming"
-                width="1920"
-                height="1080"
-              /><span
-                ><i data-lucide="expand"></i>Eksempel fra skattemeldingen</span
-              >
-            </button>
+            <div class="tax-preview">
+              <div>
+                <span class="mini-label">INTERAKTIV DEMO</span>
+                <h3>Slik ser det ut i Skattemeldingen</h3>
+                <p>
+                  Følg pilene fra Finans til kreditfradrag med fiktive tall.
+                </p>
+              </div>
+              <div class="notice">
+                <i data-lucide="circle-alert" aria-hidden="true"></i>
+                <p>
+                  <strong
+                    >NB! Det er ikke avklart om vi har rett til
+                    kreditfradrag.</strong
+                  >
+                  Jeg har spurt Skatteetaten og venter på svar.
+                  <a class="text-link" href="#kreditfradrag" data-nav
+                    >Se slide 10 om kreditfradrag</a
+                  >.
+                </p>
+              </div>
+              <button data-dialog="tax-demo" aria-haspopup="dialog">
+                <i data-lucide="mouse-pointer-click"></i> Start demo
+              </button>
+              <button data-dialog="tax-screenshot" aria-haspopup="dialog">
+                <i data-lucide="image"></i> Se skjermbilde
+              </button>
+            </div>
           </div>
           <details>
             <summary>Ikke glem kontanter og oppspart lønnstrekk</summary>
@@ -1819,6 +1856,21 @@
           <h2 class="chapter-title" id="title-w8ben" tabindex="-1">
             Fortell megleren <br />hvem du er.
           </h2>
+          <div class="slide">
+            <div class="slide-pair">
+              <div class="slide-panel">
+                <i data-lucide="file-signature" aria-hidden="true"></i>
+                <strong>W-8 BEN</strong>
+                Signer digitalt hos UBS hvis du ikke er amerikansk
+                skattepliktig.
+              </div>
+              <div class="slide-countries">
+                <p><b>USA</b> Dokumenter skattestatusen din.</p>
+                <p><b>Irland</b> Fritak krever et annet skjema.</p>
+                <p><b>Norge</b> Du må fortsatt føre utbyttet.</p>
+              </div>
+            </div>
+          </div>
           <p class="lede">
             W-8 BEN dokumenterer overfor UBS og amerikanske skattemyndigheter at
             du er en ikke-amerikansk person. Vi fyller det ut for å bekrefte
@@ -1962,6 +2014,24 @@
           <h2 class="chapter-title" id="title-v2a" tabindex="-1">
             Løs det ved kilden. <br />Hvis regnestykket går opp.
           </h2>
+          <div class="slide">
+            <div class="slide-pair">
+              <div class="slide-panel">
+                Irsk kildeskatt
+                <strong>25 % → 0 %</strong>
+                Med godkjent og registrert V2A
+              </div>
+              <div class="slide-panel">
+                Behandlingsgebyr · november 2026
+                <strong>$500</strong>
+                Sparer du mer i løpet av fem år?
+              </div>
+            </div>
+            <p class="notice">
+              Retten til kreditfradrag er uavklart. Får du fradraget uten V2A,
+              blir gevinsten ved fritak mindre.
+            </p>
+          </div>
           <p class="lede">
             V2A er en irsk erklæring for privatpersoner som er skattemessig
             bosatt utenfor Irland. Skjemaet er gyldig i 5 år og koster
@@ -2102,7 +2172,7 @@
                   legges til grunn i beregning av maksimalt kreditfradrag. Andre
                   forutsetninger (ref. Skatteloven § 16-21 avsnitt (1)) kan
                   gjøre at du får mindre enn 15% kreditfradrag, slik at netto
-                  besparesle blir mindre enn 10%.
+                  besparesle blir større enn 10%, inntil fulle 25%.
                 </p>
               </div>
               <form id="v2a-form">
@@ -2195,7 +2265,8 @@
                   heller ikke overstige den delen av samlet norsk inntektsskatt
                   som forholdsmessig faller på kategorien «annen
                   utenlandsinntekt» (§ 16-21). Kalkulatoren beregner ikke denne
-                  grensen.
+                  grensen og ser bort fra evt. senere bruk av fremført
+                  kreditfradrag.
                 </p>
               </details>
             </div>
@@ -2245,6 +2316,13 @@
           <h2 class="chapter-title" id="title-spareeksempler" tabindex="-1">
             Hva sitter du <br />igjen med?
           </h2>
+          <div class="slide">
+            <p>
+              10 000 kr i utbytte med W-8 BEN · før gebyrer og uten
+              kreditfradrag
+            </p>
+            <div id="slide-chart"></div>
+          </div>
           <div class="notice">
             <i data-lucide="circle-alert" aria-hidden="true"></i>
             <p>
@@ -2326,6 +2404,7 @@
                 data-shielding="0"
                 data-irish-rate="25"
                 data-claim-credit="false"
+                data-chart-label="W-8 BEN alene"
               >
                 <th scope="row">
                   W-8 BEN alene<small
@@ -2471,7 +2550,11 @@
                   8 284 kr
                 </td>
               </tr>
-              <tr data-shielding="0" data-irish-rate="0">
+              <tr
+                data-shielding="0"
+                data-irish-rate="0"
+                data-chart-label="Med V2A"
+              >
                 <th scope="row">
                   Med V2A, uten skjerming<small
                     >Irsk fritak er registrert. Ingen utenlandsk skatt å kreve
@@ -2509,7 +2592,11 @@
                   5 500 kr
                 </td>
               </tr>
-              <tr data-shielding="10000" data-irish-rate="0">
+              <tr
+                data-shielding="10000"
+                data-irish-rate="0"
+                data-chart-label="Med V2A og full skjerming"
+              >
                 <th scope="row">
                   Med V2A + full skjerming<small
                     >Irsk fritak og 10 000 kr tilgjengelig skjerming.</small
@@ -3322,9 +3409,9 @@
             <div class="quiz-question" data-quiz-question>
               <span class="mono">KREDITFRADRAG</span>
               <h3 tabindex="-1">
-                Irland trekker 25 % av 10 000 kr i brutto utbytte.
-                Anta at du har rett til kreditfradrag og kan bruke hele
-                avtalegrensen på 15 %. Hvor stort blir kreditfradraget?
+                Irland trekker 25 % av 10 000 kr i brutto utbytte. Anta at du
+                har rett til kreditfradrag og kan bruke hele avtalegrensen på 15
+                %. Hvor stort blir kreditfradraget?
               </h3>
               <div
                 class="answer-options"
@@ -3342,10 +3429,9 @@
                 </button>
               </div>
               <p class="quiz-explanation" data-feedback aria-live="polite">
-                <strong data-quiz-verdict></strong>Irland trekker 2 500 kr,
-                men avtalegrensen er 15 % av 10 000 kr = 1 500 kr.
-                Kreditfradraget reduserer samlet norsk skatt, ikke brutto
-                utbytte.
+                <strong data-quiz-verdict></strong>Irland trekker 2 500 kr, men
+                avtalegrensen er 15 % av 10 000 kr = 1 500 kr. Kreditfradraget
+                reduserer samlet norsk skatt, ikke brutto utbytte.
               </p>
               <a
                 class="text-link quiz-topic-link"
@@ -3472,11 +3558,11 @@
               </div>
               <p class="quiz-explanation" data-feedback aria-live="polite">
                 <strong data-quiz-verdict></strong>Besparelsen avhenger av
-                antall aksjer, utbytte og eiertid innenfor fritaksperioden.
-                Kan du ellers bruke 15 % i kreditfradrag, sparer du
-                25 − 15 = 10 prosentpoeng med V2A, både med og uten skjerming.
-                Uten rett til kreditfradrag sparer du hele 25 %.
-                Sammenlign besparelsen med gebyret.
+                antall aksjer, utbytte og eiertid innenfor fritaksperioden. Kan
+                du ellers bruke 15 % i kreditfradrag, sparer du 25 − 15 = 10
+                prosentpoeng med V2A, både med og uten skjerming. Uten rett til
+                kreditfradrag sparer du hele 25 %. Sammenlign besparelsen med
+                gebyret.
               </p>
               <a class="text-link quiz-topic-link" href="#v2a" data-nav
                 >Repetér V2A-vurderingen <i data-lucide="arrow-up-right"></i
@@ -3485,9 +3571,10 @@
             <div class="quiz-question" data-quiz-question>
               <span class="mono">SPAREEKSEMPLENE</span>
               <h3 tabindex="-1">
-                Du får 10 000 kr i brutto utbytte, har full skjerming og W-8 BEN, men
-                ikke V2A. Irland trekker 25 %. Anta at du kan bruke 15 % av
-                brutto utbytte som kreditfradrag. Hvor mye sitter du igjen med?
+                Du får 10 000 kr i brutto utbytte, har full skjerming og W-8
+                BEN, men ikke V2A. Irland trekker 25 %. Anta at du kan bruke 15
+                % av brutto utbytte som kreditfradrag. Hvor mye sitter du igjen
+                med?
               </h3>
               <div
                 class="answer-options"
@@ -3508,8 +3595,8 @@
                 <strong data-quiz-verdict></strong>Full skjerming gir null norsk
                 skatt på utbyttet. I eksempelet reduserer kreditfradraget
                 likevel samlet norsk skatt med 1 500 kr. Etter irsk kildeskatt
-                og kreditfradrag sitter du igjen med 10 000 − 2 500 + 1 500 =
-                9 000 kr. Uten kreditfradrag ville du hatt 7 500 kr igjen.
+                og kreditfradrag sitter du igjen med 10 000 − 2 500 + 1 500 = 9
+                000 kr. Uten kreditfradrag ville du hatt 7 500 kr igjen.
               </p>
               <a
                 class="text-link quiz-topic-link"
@@ -4014,6 +4101,14 @@
           <details>
             <summary>Innholdshistorikk</summary>
             <dl class="history-list">
+              <div>
+                <dt>1. januar 2027</dt>
+                <dd>
+                  Ny <a href="#skattemeldingen" data-nav>interaktiv demo på slide 8</a>
+                  viser steg for steg hvordan du legger til utenlandske aksjer
+                  i skattemeldingen.
+                </dd>
+              </div>
               <div>
                 <dt>31. desember 2026</dt>
                 <dd>
@@ -4541,35 +4636,464 @@
       </p>
     </dialog>
 
-    <dialog
-      id="screenshot-dialog"
-      class="image-dialog"
-      aria-labelledby="screenshot-title"
-    >
+    <dialog id="tax-screenshot" aria-labelledby="tax-screenshot-title">
+      <div class="dialog-header">
+        <h2 id="tax-screenshot-title">Skjermbilde fra skattemeldingen</h2>
+        <button class="tool-button" data-close aria-label="Lukk skjermbildet">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="tax-screenshot-body">
+        <img
+          src="assets/aksjer-i-skattemeldingen.png"
+          alt="Velg «Legg til aksjer» og deretter «Utenlandske aksjer». Aksjekortet vises i to deler med forklaringer til formue, utbytte, kreditfradrag og skjerming."
+          width="1920"
+          height="1080"
+        />
+      </div>
+    </dialog>
+
+    <dialog id="tax-demo" aria-labelledby="tax-title">
       <div class="dialog-header">
         <div>
-          <h2 id="screenshot-title">Et eksempel fra skattemeldingen</h2>
+          <span class="mono">INTERAKTIV DEMO · FØLG PILENE</span>
+          <h2 id="tax-title" tabindex="-1">Skattemeldingen</h2>
           <p class="small muted">
-            Originalens kommenterte skjermbilde. Felter og regler kan ha endret
-            seg.
+            Forenklet eksempel. Ingenting lagres eller sendes inn.
           </p>
         </div>
         <button
           class="tool-button"
           data-close
-          aria-label="Lukk skjermbildet"
+          aria-label="Lukk demoen"
           title="Lukk"
         >
           <i data-lucide="x"></i>
         </button>
       </div>
-      <div class="image-dialog-body">
-        <img
-          src="assets/aksjer-i-skattemeldingen.png"
-          alt="Kommentert skjermbilde: velg utenlandske aksjer, fyll inn Irland, UBS, Accenture plc, ISIN, beholdning, formue og utbytte. Kreditfradrag legges under dobbeltbeskatning og skjerming under anvendt skjerming."
-          width="1920"
-          height="1080"
-        />
+      <div class="tax-body" id="tax-finance" data-title="Skattemeldingen">
+        <h3>
+          <svg
+            width="38"
+            height="34"
+            viewBox="0 0 38 34"
+            aria-hidden="true"
+            fill="currentColor"
+          >
+            <path
+              d="M1 1v32h36M4.5 11l4.5-2.8 6.5 5.3 8.2-3.5 8-7.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <rect x="4.5" y="18" width="6" height="15" rx="1" />
+            <rect x="12.5" y="22" width="6" height="11" rx="1" />
+            <rect x="20.5" y="16" width="6" height="17" rx="1" />
+            <rect x="28.5" y="10" width="6" height="23" rx="1" />
+          </svg>
+          Finans
+        </h3>
+        <h4>
+          Aksjesparekonto <i data-lucide="circle-help" aria-hidden="true"></i>
+        </h4>
+        <div class="tax-holding">
+          <strong>Eksempelbanken</strong>
+          <span>Formue aksjedel <b>35 000 NOK</b></span>
+          <span>Formue kontantandel <b>500 NOK</b></span>
+        </div>
+        <aside>
+          Her kan ASK-en din allerede stå. Bla videre til kortet som heter
+          Aksjer, eller søk det opp på toppen og legg til.
+        </aside>
+        <h4>Aksjer <i data-lucide="circle-help" aria-hidden="true"></i></h4>
+        <div class="tax-holding">
+          <strong>Utenlandske aksjer</strong>
+          <span>Antall aksjebeholdninger <b>1</b></span>
+          <span>Sum formue <b>42 000</b></span>
+          <span>Sum skattepliktig utbytte <b>300</b></span>
+          <span>Sum anvendt skjerming <b>100</b></span>
+          <button disabled><i data-lucide="pencil"></i> Åpne og endre</button>
+        </div>
+        <aside>
+          Slik kan kortet se ut hvis en norsk bank for eksempel har rapportert
+          inn andre aksjer du eier. Sjekk om Accenture-aksjene dine allerede er
+          med.
+        </aside>
+        <button class="tax-action" data-tax-next="tax-choice">
+          Legg til aksjer
+        </button>
+        <aside>
+          Hvis Accenture-aksjene mangler, slik som i demoen, velger du «Legg til
+          aksjer».
+        </aside>
+      </div>
+      <div class="tax-body" id="tax-choice" data-title="Aksjer" hidden>
+        <button disabled>
+          <i data-lucide="arrow-right"></i> Jeg vil legge til norske aksjer og
+          aksjer på Oslo Børs
+        </button>
+        <button data-tax-next="tax-card">
+          <i data-lucide="arrow-right"></i> Jeg vil legge til utenlandske aksjer
+        </button>
+        <aside>Accenture plc er registrert i Irland og handles på NYSE.</aside>
+        <div class="tax-actions">
+          <button class="tax-action" data-tax-next="tax-finance">Avbryt</button>
+        </div>
+      </div>
+      <div
+        class="tax-body"
+        id="tax-card"
+        data-title="Utenlandske aksjer"
+        hidden
+      >
+        <label>Land <input readonly value="Irland" /></label>
+        <aside>Bruk selskapslandet, ikke landet der aksjen handles.</aside>
+        <label>Kontofører/bank <input readonly value="UBS" /></label>
+        <aside>
+          Oppgi banken eller megleren som fører aksjekontoen. Her er det UBS.
+        </aside>
+        <label>Kontonummer eller annen identifikator <input readonly /></label>
+        <aside>
+          Feltet kan stå blankt. Det gjelder kontoen hos UBS, ikke koden som
+          identifiserer aksjen.
+        </aside>
+        <label
+          >Navn på aksjeselskap <input readonly value="Accenture plc"
+        /></label>
+        <aside>
+          Bruk selskapets fulle navn, Accenture plc, ikke børssymbolet ACN.
+        </aside>
+        <label>ISIN <input readonly value="IE00B4BNMY34" /></label>
+        <aside>
+          ISIN er en internasjonal kode på 12 tegn som identifiserer
+          verdipapiret. For Accenture-aksjen er koden IE00B4BNMY34.
+        </aside>
+
+        <label
+          >Antall aksjer per 31. desember i inntektsåret
+          <input readonly value="100" />
+        </label>
+        <aside>
+          Finn antallet du eide ved årsslutt i årsoppgaven fra UBS. Ikke ta med
+          aksjer du solgte før årsskiftet.
+        </aside>
+        <label>Formue (USD) <input readonly value="26 830" /></label>
+        <aside>
+          100 aksjer × 268,30 USD ved årsslutt. Bruk markedskursen, ikke
+          kjøpskursen.
+        </aside>
+        <div class="tax-conversion">
+          <label>Valuta <input readonly value="Amerikansk dollar" /></label>
+          <p>Beløp i NOK: <strong>268 300</strong> · Valutakurs: 10,00</p>
+        </div>
+        <aside>
+          Velg valutaen du oppga formuen i. Med eksempelkursen 10 kr per dollar
+          blir 26 830 USD til 268 300 kr.
+        </aside>
+        <div class="tax-conversion" hidden data-tax-method>
+          <label
+            >Metode ved dobbeltbeskatning
+            <select disabled>
+              <option value="">Velg</option>
+            </select>
+          </label>
+        </div>
+        <aside hidden data-tax-method>
+          La metoden stå tom under formue. Det er utbyttet det er trukket skatt
+          av.
+        </aside>
+
+        <label
+          >Skattepliktig utbytte (NOK) <input readonly value="400"
+        /></label>
+        <aside>
+          1 000 kr brutto − 600 kr i skjerming. Ikke trekk fra de 250 kronene i
+          irsk kildeskatt.
+        </aside>
+        <div class="tax-conversion">
+          <label>Valuta <input readonly value="Norske kroner" /></label>
+        </div>
+        <aside>
+          Her er utbyttet allerede regnet om til norske kroner. Velg NOK så
+          beløpet ikke omregnes på nytt.
+        </aside>
+        <div class="tax-conversion" hidden data-tax-method>
+          <label
+            >Metode ved dobbeltbeskatning
+            <select id="tax-credit">
+              <option value="">Velg</option>
+              <option>Kreditfradrag</option>
+            </select>
+          </label>
+        </div>
+        <aside hidden data-tax-method>
+          Velg «Kreditfradrag» under utbytte i dette eksempelet. Bla så til
+          bunnen av kortet.
+        </aside>
+
+        <label>Skattepliktig gevinst (NOK) <input readonly value="0" /></label>
+        <aside>
+          Ved salg med gevinst fører du gevinsten etter eventuell skjerming. Her
+          er det ingen salg.
+        </aside>
+        <label>Fradragsberettiget tap (NOK) <input readonly value="0" /></label>
+        <aside>
+          Her fører du tap ved salg. Et kursfall på aksjer du fortsatt eier, er
+          ikke et realisert tap.
+        </aside>
+        <label>Anvendt skjerming (NOK) <input readonly value="600" /></label>
+        <aside>
+          Dette er de samme 600 kronene som ble trukket fra utbyttet. Ubrukt
+          skjerming skal ikke med her.
+        </aside>
+        <button id="tax-more" data-tax-next="tax-options">
+          <i data-lucide="circle-plus"></i> Legg til flere opplysninger
+        </button>
+        <aside id="tax-more-hint">
+          Klikk her for å få frem metoden for dobbeltbeskatning.
+        </aside>
+        <div class="tax-actions">
+          <button class="tax-action" data-tax-next="tax-finance">Avbryt</button>
+          <button
+            class="tax-action tax-primary"
+            id="tax-save"
+            data-tax-next="tax-missing"
+            disabled
+          >
+            Legg til
+          </button>
+        </div>
+        <aside id="tax-save-hint" hidden>
+          Bekreft aksjekortet. Knappen heter «OK» når du endrer en eksisterende
+          aksje.
+        </aside>
+      </div>
+      <div
+        class="tax-body"
+        id="tax-options"
+        data-title="Legg til flere opplysninger"
+        hidden
+      >
+        <p>
+          Her ser du hvilke opplysninger du kan legge til i «Utenlandske
+          aksjer».
+        </p>
+        <span class="muted">Andre opplysninger og egenskaper (3)</span>
+        <button disabled>→ Trygde- og skattemessig unntak</button>
+        <button data-tax-next="tax-confirm">
+          → Metode ved dobbeltbeskatning
+        </button>
+        <aside>Velg denne for å få frem nye felt på aksjekortet.</aside>
+        <button disabled>→ Tilhører opplysningene et barn?</button>
+        <div class="tax-actions">
+          <button class="tax-action" data-tax-next="tax-card">Avbryt</button>
+        </div>
+      </div>
+      <div
+        class="tax-body"
+        id="tax-confirm"
+        data-title="Legg til flere opplysninger"
+        hidden
+      >
+        <strong
+          >Her finner du opplysninger som kan være aktuelle for deg å legge til
+          samtidig.</strong
+        >
+        <label
+          ><input type="checkbox" disabled /> Trygde- og skattemessig
+          unntak</label
+        >
+        <label
+          ><input type="checkbox" checked disabled /> Metode ved
+          dobbeltbeskatning</label
+        >
+        <aside>
+          Du kan få flere forslag. Behold bare «Metode ved dobbeltbeskatning»
+          her.
+        </aside>
+        <div class="tax-actions">
+          <button class="tax-action" data-tax-next="tax-card">Avbryt</button>
+          <button
+            class="tax-action tax-primary"
+            id="tax-apply"
+            data-tax-next="tax-card"
+          >
+            Legg til
+          </button>
+        </div>
+        <aside>Legg til feltene og gå tilbake til aksjekortet.</aside>
+      </div>
+      <div class="tax-body" id="tax-missing" data-title="Kreditfradrag" hidden>
+        <div class="tax-holding">
+          <div class="tax-info">
+            <strong>Opplysninger mangler</strong><br />
+            Du må fylle ut flere opplysninger for å fullføre kravet om
+            kreditfradrag.
+          </div>
+          <strong>Krav om kreditfradrag for betalt skatt i utlandet</strong>
+          Irland
+        </div>
+        <aside>
+          Du får beskjed om at det mangler opplysninger om kreditfradrag. Bla
+          lenger ned i skattemeldingen og finn dette kortet.
+        </aside>
+        <button data-tax-next="tax-claim">
+          <i data-lucide="pencil"></i> Åpne og endre
+        </button>
+        <aside>Åpne kortet for Irland for å fylle ut det som mangler.</aside>
+        <div class="tax-actions">
+          <button class="tax-action" data-tax-next="tax-card">Tilbake</button>
+        </div>
+      </div>
+      <form
+        class="tax-body"
+        id="tax-claim"
+        data-title="Krav om kreditfradrag for betalt skatt i utlandet"
+        hidden
+      >
+        <p>Felter merket med * må fylles ut.</p>
+        <p>
+          Du kan kreve kreditfradrag for skatt betalt i utlandet når samme
+          inntekt eller formue er skattlagt både i Norge og i utlandet.
+        </p>
+        <aside>
+          I aksjekortet valgte du «Kreditfradrag» under utbytte. Her oppgir du
+          skatten du betalte i Irland.
+        </aside>
+        <label
+          >Land *
+          <select disabled>
+            <option>Irland</option>
+          </select></label
+        >
+        <aside>
+          Velg landet som har trukket skatt på utbyttet. Her er det Irland.
+        </aside>
+        <label>Inntektsskatt (NOK) <input readonly value="250" /></label>
+        <aside>
+          I eksempelet er hele inntektsskatten irsk kildeskatt: 25 % av 1 000
+          kr.
+        </aside>
+        <div class="tax-conversion">
+          <label
+            >Valuta
+            <select disabled>
+              <option>Norsk krone</option>
+            </select></label
+          >
+          <p>Beløp i NOK: <strong>250</strong> · Valutakurs: 1</p>
+        </div>
+        <aside>
+          Velg valutaen for hvert beløp i kortet. Her er alle beløp i norske
+          kroner, så valutakursen er 1.
+        </aside>
+        <button type="button" disabled>
+          <i data-lucide="paperclip"></i> Legg ved dokumentasjon
+        </button>
+        <aside>
+          Du kan hoppe over dette steget. Ta vare på UBS-utskriften og send den
+          inn hvis Skatteetaten ber om dokumentasjon på trukket skatt.
+        </aside>
+        <label>Formuesskatt (NOK) <input readonly value="0" /></label>
+        <aside>
+          Dette er skatt betalt på formue i utlandet, ikke verdien av aksjene. I
+          eksempelet er det ikke betalt irsk formuesskatt.
+        </aside>
+        <div class="tax-conversion">
+          <label
+            >Valuta
+            <select disabled>
+              <option>Norsk krone</option>
+            </select></label
+          >
+          <p>Beløp i NOK: <strong>0</strong> · Valutakurs: 1</p>
+        </div>
+        <button type="button" disabled>
+          <i data-lucide="paperclip"></i> Legg ved dokumentasjon
+        </button>
+        <label
+          >Brutto aksjeutbytte (NOK) <input readonly value="1 000"
+        /></label>
+        <aside>
+          Bruk hele utbyttet før skjerming og kildeskatt, ikke de 400 kronene i
+          skattepliktig utbytte.
+        </aside>
+        <div class="tax-conversion">
+          <label
+            >Valuta
+            <select disabled>
+              <option>Norsk krone</option>
+            </select></label
+          >
+          <p>Beløp i NOK: <strong>1 000</strong> · Valutakurs: 1</p>
+        </div>
+        <label
+          >Herav skatt på brutto aksjeutbytte * (NOK)
+          <input readonly value="250" aria-describedby="tax-paid-hint" />
+        </label>
+        <aside id="tax-paid-hint">
+          De 250 kronene er den delen av inntektsskatten som gjelder utbyttet,
+          ikke et ekstra skattebeløp.
+        </aside>
+        <div class="tax-conversion">
+          <label
+            >Valuta
+            <select disabled>
+              <option>Norsk krone</option>
+            </select></label
+          >
+          <p>Beløp i NOK: <strong>250</strong> · Valutakurs: 1</p>
+        </div>
+        <div class="tax-actions">
+          <button class="tax-action" type="button" data-tax-next="tax-missing">
+            Avbryt
+          </button>
+          <button class="tax-action tax-primary">OK</button>
+        </div>
+        <aside>Velg «OK» for å lagre og se hvordan kravet kan vises.</aside>
+      </form>
+      <div class="tax-body" id="tax-result" data-title="Kreditfradrag" hidden>
+        <div class="tax-holding">
+          <strong>Krav om kreditfradrag for betalt skatt i utlandet</strong>
+          Irland
+          <span>Inntektsskatt <b>250 NOK</b></span>
+          <span>Formuesskatt <b>0 NOK</b></span>
+          <span>Brutto aksjeutbytte <b>1 000 NOK</b></span>
+          <span>Herav skatt på brutto aksjeutbytte <b>250 NOK</b></span>
+          <button data-tax-next="tax-claim">
+            <i data-lucide="pencil"></i> Åpne og endre
+          </button>
+        </div>
+        <aside>
+          Også her kan du få et varsel: Kreditfradraget kan ikke overstige den
+          delen av norsk inntektsskatt som faller på utenlandsinntekten. Denne
+          grensen avhenger blant annet av hvor stor andel av inntekten din som
+          kommer fra utlandet. I praksis er det ofte skatteavtalen med Irland
+          som setter det laveste taket, som vist på kortet under.
+        </aside>
+        <div class="tax-holding">
+          <div class="tax-info">
+            <strong>Informasjon</strong><br />
+            Betalt skatt i utlandet overstiger beløpet det kan kreves fradrag
+            for etter skatteavtalen.
+          </div>
+          <strong>Sum formue og inntekt i utlandet med kreditmetode</strong>
+          <span>Brutto aksjeutbytte <b>1 000 NOK</b></span>
+          <span>Skatt etter avkorting <b>150 NOK</b></span>
+        </div>
+        <aside>
+          Du kan få en slik melding. I eksempelet begrenser skatteavtalen med
+          Irland beløpet til 15 % av 1 000 kr, altså 150 kr. De overskytende 100
+          kr kan ikke fremføres.
+        </aside>
+        <div class="tax-actions">
+          <button class="tax-action" data-tax-next="tax-finance">
+            Start på nytt
+          </button>
+          <button class="tax-action" data-close>Avslutt demo</button>
+        </div>
       </div>
     </dialog>
     <div class="sr-only" id="app-status" role="status" aria-live="polite"></div>
