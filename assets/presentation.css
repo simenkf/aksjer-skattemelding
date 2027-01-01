@@ -945,11 +945,22 @@ main {
   border: 1px solid #aab4bc;
   font-size: 15px;
 }
-.tax-holding span {
+.tax-holding span,
+.tax-holding mark {
   display: flex;
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
+}
+.tax-holding mark {
+  background: var(--lime);
+  color: var(--green-dark);
+  font-weight: 600;
+  margin-inline: -8px;
+  padding: 4px 8px;
+}
+#tax-summary .tax-holding span + strong {
+  margin-top: 12px;
 }
 .tax-holding b {
   font-weight: 400;

@@ -956,7 +956,7 @@
                   skjemaet støtter det.
                 </p>
                 <div class="example-line">
-                  <span>100 aksjer × $268,30</span><strong>$26 830</strong>
+                  <span>200 aksjer × $268,30</span><strong>$53 660</strong>
                 </div>
                 <p class="small muted">
                   Historisk regneeksempel. Eventuell verdsettingsrabatt
@@ -981,11 +981,11 @@
                   sitt felt.
                 </p>
                 <div class="example-line">
-                  <span>1 000 kr brutto − 600 kr anvendt skjerming</span
-                  ><strong>400 kr skattepliktig utbytte</strong>
+                  <span>10 000 kr brutto − 6 000 kr anvendt skjerming</span
+                  ><strong>4 000 kr skattepliktig utbytte</strong>
                 </div>
                 <p class="small muted">
-                  Med 250 kr i irsk kildeskatt får du 750 kr i nettoutbytte hos
+                  Med 2 500 kr i irsk kildeskatt får du 7 500 kr i nettoutbytte hos
                   UBS. Kildeskatten behandles separat. Kontroller hvilket
                   inntektsår utbyttet tilhører, særlig rundt årsskiftet.
                 </p>
@@ -1070,7 +1070,8 @@
                 <span class="mini-label">INTERAKTIV DEMO</span>
                 <h3>Slik ser det ut i Skattemeldingen</h3>
                 <p>
-                  Følg pilene fra Finans til kreditfradrag med fiktive tall.
+                  Følg pilene fra Finans via kreditfradrag til oppsummeringen
+                  med fiktive tall.
                 </p>
               </div>
               <div class="notice">
@@ -4724,24 +4725,24 @@
 
         <label
           >Antall aksjer per 31. desember i inntektsåret
-          <input readonly value="100" />
+          <input readonly value="200" />
         </label>
         <aside>
           Finn antallet du eide ved årsslutt i årsoppgaven fra UBS. Ikke ta med
           aksjer du solgte før årsskiftet.
         </aside>
-        <label>Formue (USD) <input readonly value="26 830" /></label>
+        <label>Formue (USD) <input readonly value="53 660" /></label>
         <aside>
-          100 aksjer × 268,30 USD ved årsslutt. Bruk markedskursen, ikke
+          200 aksjer × 268,30 USD ved årsslutt. Bruk markedskursen, ikke
           kjøpskursen.
         </aside>
         <div class="tax-conversion">
           <label>Valuta <input readonly value="Amerikansk dollar" /></label>
-          <p>Beløp i NOK: <strong>268 300</strong> · Valutakurs: 10,00</p>
+          <p>Beløp i NOK: <strong>536 600</strong> · Valutakurs: 10,00</p>
         </div>
         <aside>
           Velg valutaen du oppga formuen i. Med eksempelkursen 10 kr per dollar
-          blir 26 830 USD til 268 300 kr.
+          blir 53 660 USD til 536 600 kr.
         </aside>
         <div class="tax-conversion" hidden data-tax-method>
           <label
@@ -4757,11 +4758,11 @@
         </aside>
 
         <label
-          >Skattepliktig utbytte (NOK) <input readonly value="400"
+          >Skattepliktig utbytte (NOK) <input readonly value="4 000"
         /></label>
         <aside>
-          1 000 kr brutto − 600 kr i skjerming. Ikke trekk fra de 250 kronene i
-          irsk kildeskatt.
+          10 000 kr brutto − 6 000 kr i skjerming. Ikke trekk fra de 2 500
+          kronene i irsk kildeskatt.
         </aside>
         <div class="tax-conversion">
           <label>Valuta <input readonly value="Norske kroner" /></label>
@@ -4794,9 +4795,9 @@
           Her fører du tap ved salg. Et kursfall på aksjer du fortsatt eier, er
           ikke et realisert tap.
         </aside>
-        <label>Anvendt skjerming (NOK) <input readonly value="600" /></label>
+        <label>Anvendt skjerming (NOK) <input readonly value="6 000" /></label>
         <aside>
-          Dette er de samme 600 kronene som ble trukket fra utbyttet. Ubrukt
+          Dette er de samme 6 000 kronene som ble trukket fra utbyttet. Ubrukt
           skjerming skal ikke med her.
         </aside>
         <button id="tax-more" data-tax-next="tax-options">
@@ -4922,9 +4923,9 @@
         <aside>
           Velg landet som har trukket skatt på utbyttet. Her er det Irland.
         </aside>
-        <label>Inntektsskatt (NOK) <input readonly value="250" /></label>
+        <label>Inntektsskatt (NOK) <input readonly value="2 500" /></label>
         <aside>
-          I eksempelet er hele inntektsskatten irsk kildeskatt: 25 % av 1 000
+          I eksempelet er hele inntektsskatten irsk kildeskatt: 25 % av 10 000
           kr.
         </aside>
         <div class="tax-conversion">
@@ -4934,7 +4935,7 @@
               <option>Norsk krone</option>
             </select></label
           >
-          <p>Beløp i NOK: <strong>250</strong> · Valutakurs: 1</p>
+          <p>Beløp i NOK: <strong>2 500</strong> · Valutakurs: 1</p>
         </div>
         <aside>
           Velg valutaen for hvert beløp i kortet. Her er alle beløp i norske
@@ -4965,11 +4966,11 @@
           <i data-lucide="paperclip"></i> Legg ved dokumentasjon
         </button>
         <label
-          >Brutto aksjeutbytte (NOK) <input readonly value="1 000"
+          >Brutto aksjeutbytte (NOK) <input readonly value="10 000"
         /></label>
         <aside>
-          Bruk hele utbyttet før skjerming og kildeskatt, ikke de 400 kronene i
-          skattepliktig utbytte.
+          Bruk hele utbyttet før skjerming og kildeskatt, ikke de 4 000 kronene
+          i skattepliktig utbytte.
         </aside>
         <div class="tax-conversion">
           <label
@@ -4978,14 +4979,14 @@
               <option>Norsk krone</option>
             </select></label
           >
-          <p>Beløp i NOK: <strong>1 000</strong> · Valutakurs: 1</p>
+          <p>Beløp i NOK: <strong>10 000</strong> · Valutakurs: 1</p>
         </div>
         <label
           >Herav skatt på brutto aksjeutbytte * (NOK)
-          <input readonly value="250" aria-describedby="tax-paid-hint" />
+          <input readonly value="2 500" aria-describedby="tax-paid-hint" />
         </label>
         <aside id="tax-paid-hint">
-          De 250 kronene er den delen av inntektsskatten som gjelder utbyttet,
+          De 2 500 kronene er den delen av inntektsskatten som gjelder utbyttet,
           ikke et ekstra skattebeløp.
         </aside>
         <div class="tax-conversion">
@@ -4995,7 +4996,7 @@
               <option>Norsk krone</option>
             </select></label
           >
-          <p>Beløp i NOK: <strong>250</strong> · Valutakurs: 1</p>
+          <p>Beløp i NOK: <strong>2 500</strong> · Valutakurs: 1</p>
         </div>
         <div class="tax-actions">
           <button class="tax-action" type="button" data-tax-next="tax-missing">
@@ -5009,10 +5010,10 @@
         <div class="tax-holding">
           <strong>Krav om kreditfradrag for betalt skatt i utlandet</strong>
           Irland
-          <span>Inntektsskatt <b>250 NOK</b></span>
+          <span>Inntektsskatt <b>2 500 NOK</b></span>
           <span>Formuesskatt <b>0 NOK</b></span>
-          <span>Brutto aksjeutbytte <b>1 000 NOK</b></span>
-          <span>Herav skatt på brutto aksjeutbytte <b>250 NOK</b></span>
+          <span>Brutto aksjeutbytte <b>10 000 NOK</b></span>
+          <span>Herav skatt på brutto aksjeutbytte <b>2 500 NOK</b></span>
           <button data-tax-next="tax-claim">
             <i data-lucide="pencil"></i> Åpne og endre
           </button>
@@ -5033,15 +5034,59 @@
             for etter skatteavtalen.
           </div>
           <strong>Sum formue og inntekt i utlandet med kreditmetode</strong>
-          <span>Brutto aksjeutbytte <b>1 000 NOK</b></span>
-          <span>Skatt etter avkorting <b>150 NOK</b></span>
+          <span>Brutto aksjeutbytte <b>10 000 NOK</b></span>
+          <span>Skatt etter avkorting <b>1 500 NOK</b></span>
         </div>
         <aside>
           Du kan få en slik melding. I eksempelet begrenser skatteavtalen med
-          Irland beløpet til 15 % av 1 000 kr, altså 150 kr. De overskytende 100
-          kr kan ikke fremføres.
+          Irland beløpet til 15 % av 10 000 kr, altså 1 500 kr. De overskytende
+          1 000 kronene kan ikke fremføres.
         </aside>
         <div class="tax-actions">
+          <button class="tax-action tax-primary" data-tax-next="tax-summary">
+            Se oppsummering og skatteberegning
+          </button>
+        </div>
+        <aside>Bla helt ned i skattemeldingen for å sjekke opplysningene.</aside>
+      </div>
+      <div
+        class="tax-body"
+        id="tax-summary"
+        data-title="Oppsummering og skatteberegning"
+        hidden
+      >
+        <p>
+          Aksjene og kravet om kreditfradrag er nå registrert i demoen.
+          Her ser du et forenklet utdrag med fiktive tall i kroner.
+        </p>
+        <aside>
+          Du finner oppsummeringen nederst i skattemeldingen. Ordlyden og
+          plasseringen av postene kan endre seg fra år til år.
+        </aside>
+        <div class="tax-holding">
+          <strong>INNTEKT</strong>
+          <span>Aksjeutbytte, Irland <b>4 000</b></span>
+          <strong>FORMUE</strong>
+          <span>Bankinnskudd <b>85 000</b></span>
+          <mark>Aksjer, Irland <b>536 600</b></mark>
+        </div>
+        <aside>
+          Sjekk at «Aksjer, Irland» viser verdien ved årsskiftet i norske
+          kroner. Utbyttet etter skjerming står under «Inntekt».
+        </aside>
+        <div class="tax-holding">
+          <strong>SKATTEBEREGNING</strong>
+          <span>Skatt og avgift før skattefradrag <b>180 000</b></span>
+          <strong>Skattefradrag</strong>
+          <mark>Fradrag for utenlandsk inntektsskatt <b>1 500</b></mark>
+          <span>Foreløpig beregnet skatt og avgift <b>178 500</b></span>
+        </div>
+        <aside>
+          Se etter kreditfradraget under «Skattefradrag». Her antar vi at du
+          får bruke hele beløpet på 1 500 kr. Retten til fradraget er ikke avklart.
+        </aside>
+        <div class="tax-actions">
+          <button class="tax-action" data-tax-next="tax-result">Tilbake</button>
           <button class="tax-action" data-tax-next="tax-finance">
             Start på nytt
           </button>
