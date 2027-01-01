@@ -35,6 +35,12 @@ const correctQuizAnswer = (topic) =>
     .match(/data-quiz-answer="correct"[^>]*>([^<]+)<\/button>/)[1]
     .trim();
 
+test("chapter titles keep spaces when line breaks are hidden", () => {
+  for (const [title] of html.matchAll(/<h2\b[^>]*class="chapter-title"[^>]*>[\s\S]*?<\/h2>/g)) {
+    assert.doesNotMatch(title, /\S<br\s*\/?>\S/);
+  }
+});
+
 test("the introductory chapters precede the guide, preserving existing chapter IDs", () => {
   assert.deepEqual(chapterIds, [
     "oversikt",
