@@ -77,7 +77,7 @@ test("the guide recommends ACN Skatt while keeping the Excel downloads", () => {
   for (const id of ["oversikt", "acn-skatt", "oppsummering"]) {
     assert.match(chapterMarkup(id), /href="https:\/\/acnskatt\.app\/"/);
   }
-  assert.match(chapterMarkup("for-du-leser"), /href="#acn-skatt" data-nav\s*>[^<]*kapittel 11/);
+  assert.match(chapterMarkup("for-du-leser"), /href="#acn-skatt" data-nav\s*>[^<]*kapittel 11/);
   const excel = chapterMarkup("regnearket");
   assert.match(excel, /class="notice"[\s\S]*href="#acn-skatt"[\s\S]*\.xlsx"/);
   assert.equal(excel.match(/\.xlsx"/g).length, 3);
@@ -166,10 +166,10 @@ test("the tax-return introduction owns the explanation and all six key dates", (
   assert.match(taxReturn, /Viktige datoer/);
   const timeline = taxReturn.split('class="year-timeline"')[1];
   assert.equal([...timeline.matchAll(/<h4>/g)].length, 6);
-  assert.match(timeline, /31\. DESEMBER/);
+  assert.match(timeline, /31\. DESEMBER/);
   assert.match(timeline, /MARS \/ NESTE ÅR/);
-  assert.match(timeline, /NORMALT 30\. APRIL/);
-  assert.match(timeline, /NORMALT 31\. MAI/);
+  assert.match(timeline, /NORMALT 30\. APRIL/);
+  assert.match(timeline, /NORMALT 31\. MAI/);
   assert.match(timeline, /SOMMER–HØST/);
   assert.match(timeline, /AUGUST ELLER SENERE/);
   assert.match(timeline, /ikke det samme\s+som betalingsfristen/);
@@ -214,7 +214,7 @@ test("the foreign tax credit chapter explains double taxation and both credit ca
 test("the credit video and filing guide with demo are visible without expanding details", () => {
   const credit = chapterMarkup("kreditfradrag");
   const outsideDetails = credit.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, "");
-  assert.match(outsideDetails, /<h3>Hvor i skattemeldingen\?<\/h3>\s*<p>\s*<a class="text-link" href="#skattemeldingen" data-nav\s*>Se demoen på slide 8/);
+  assert.match(outsideDetails, /<h3>Hvor i skattemeldingen\?<\/h3>\s*<p>\s*<a class="text-link" href="#skattemeldingen" data-nav\s*>Se demoen på slide 8/);
   const links = outsideDetails.match(/<div class="credit-links">([\s\S]*?)<\/div>/);
   assert.ok(links);
   assert.match(links[1], /href="#spareeksempler" data-nav[\s\S]*?Se sju eksempler på spart skatt/);
@@ -273,8 +273,8 @@ test("the V2A chapter shows the completed personal timeline and support contact"
   const v2a = chapterMarkup("v2a");
   const outsideDetails = v2a.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, "");
   const text = outsideDetails.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
-  assert.match(v2a, /datetime="2026-09-21">21\. september 2026/);
-  assert.match(v2a, /datetime="2026-10-01">1\. oktober 2026/);
+  assert.match(v2a, /datetime="2026-09-21">21\. september 2026/);
+  assert.match(v2a, /datetime="2026-10-01">1\. oktober 2026/);
   assert.match(text, /sendte jeg originalen til GlobeTax 21\. september 2026/);
   assert.match(text, /1\. oktober 2026 fikk jeg e-post om at skjemaet var mottatt og prosessert/);
   assert.match(text, /ikke en garantert behandlingstid/);
@@ -369,9 +369,9 @@ test("the dedicated disclaimer restores the original cautions and invitation to 
 
 test("all 20 quiz questions have one correct choice, explanations and a valid chapter link", () => {
   assert.equal(quizQuestions.length, 20);
-  assert.match(html, /20 spørsmål fra hele guiden/);
-  assert.match(html, /id="quiz-position">Spørsmål 1 av 20</);
-  assert.match(html, /id="quiz-answered" role="status">0 av 20 besvart</);
+  assert.match(html, /20 spørsmål fra hele guiden/);
+  assert.match(html, /id="quiz-position">Spørsmål 1 av 20</);
+  assert.match(html, /id="quiz-answered" role="status">0 av 20 besvart</);
   assert.match(quizMarkup, /id="quiz-progress" value="0" max="20"/);
   for (const question of quizQuestions) {
     assert.equal([...question.matchAll(/data-quiz-answer="/g)].length, 3);

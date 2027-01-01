@@ -99,7 +99,7 @@
   const preciseDecimal = new Intl.NumberFormat("nb-NO", {
     maximumFractionDigits: 6,
   });
-  const money = (value) => `${currency.format(value)} kr`;
+  const money = (value) => `${currency.format(value)} kr`;
   const storage = {
     get(key, fallback) {
       try {
@@ -494,9 +494,9 @@
       price,
     );
     document.querySelector("#sale-quantity-output").textContent =
-      `${quantity} aksjer`;
+      `${quantity} aksjer`;
     document.querySelectorAll("[data-sale-lot]").forEach((element, index) => {
-      element.textContent = `${result.rows[index].sold} av 10 solgt`;
+      element.textContent = `${result.rows[index].sold} av 10 solgt`;
       element
         .closest(".sale-lot")
         .classList.toggle("is-sold", result.rows[index].sold > 0);
@@ -513,8 +513,8 @@
     );
     document.querySelector("#sale-tax-label").textContent =
       result.taxable < 0
-        ? "Eksempel på skatteverdi av tap (37,84 %)"
-        : "Eksempel på skatt (37,84 %)";
+        ? "Eksempel på skatteverdi av tap (37,84 %)"
+        : "Eksempel på skatt (37,84 %)";
   }
   document.querySelector("#sale-form").addEventListener("input", renderSale);
   document
@@ -528,10 +528,10 @@
     if (nonNegative(values.years) > 5) {
       document.querySelector("#v2a-result").textContent = "Sjekk horisonten";
       document.querySelector("#v2a-result-label").textContent =
-        "Velg høyst 5 år, som er skjemaets gyldighet.";
+        "Velg høyst 5 år, som er skjemaets gyldighet.";
       document.querySelector("#v2a-per-share").textContent = "ikke beregnet";
       document.querySelector("#v2a-calculation-saving").textContent =
-        "Velg en horisont på høyst 5 år for å beregne besparelsen.";
+        "Velg en horisont på høyst 5 år for å beregne besparelsen.";
       document.querySelector("#v2a-calculation-shares").textContent =
         "En lengre periode krever fornyelse og nytt behandlingsgebyr.";
       document.querySelector("#v2a-calculation-rounding").textContent = "";
@@ -553,15 +553,15 @@
     document.querySelector("#v2a-per-share").textContent =
       formattedSaving;
     document.querySelector("#v2a-calculation-saving").textContent =
-      `$${decimal.format(nonNegative(values.dividend))} × ${decimal.format(nonNegative(values.years))} år × (${decimal.format(nonNegative(values.saving))} / 100) = ${formattedSaving}`;
+      `$${decimal.format(nonNegative(values.dividend))} × ${decimal.format(nonNegative(values.years))} år × (${decimal.format(nonNegative(values.saving))} / 100) = ${formattedSaving}`;
     document.querySelector("#v2a-calculation-shares").textContent =
       result === null
         ? "Ingen beregnbar grense: besparelsen per aksje er null."
-        : `$${decimal.format(nonNegative(values.fee))} / ${formattedSaving} ≈ ${decimal.format(nonNegative(values.fee) / savingPerShare)} aksjer`;
+        : `$${decimal.format(nonNegative(values.fee))} / ${formattedSaving} ≈ ${decimal.format(nonNegative(values.fee) / savingPerShare)} aksjer`;
     document.querySelector("#v2a-calculation-rounding").textContent =
       result === null
         ? "Uten forventet skattebesparelse kan vi ikke beregne en lønnsomhetsgrense."
-        : `Vi bruker urundede tall og runder opp til ${currency.format(result)} aksjer i gjennomsnitt for å dekke gebyret.`;
+        : `Vi bruker urundede tall og runder opp til ${currency.format(result)} aksjer i gjennomsnitt for å dekke gebyret.`;
   }
   document.querySelector("#v2a-form").addEventListener("input", renderV2A);
   document
@@ -573,7 +573,7 @@
   function renderChecks() {
     const completed = checks.filter((check) => check.checked).length;
     document.querySelector("#check-count").textContent =
-      `${completed} av ${checks.length}`;
+      `${completed} av ${checks.length}`;
     document.querySelector("#check-progress").value = completed;
     document.querySelector("#check-message").textContent =
       completed === checks.length
@@ -631,9 +631,9 @@
     quizResult.hidden = true;
     quizControls.hidden = false;
     document.querySelector("#quiz-position").textContent =
-      `Spørsmål ${quizCurrent + 1} av ${quizQuestions.length}`;
+      `Spørsmål ${quizCurrent + 1} av ${quizQuestions.length}`;
     document.querySelector("#quiz-answered").textContent =
-      `${quizAnswers.size} av ${quizQuestions.length} besvart`;
+      `${quizAnswers.size} av ${quizQuestions.length} besvart`;
     const progress = document.querySelector("#quiz-progress");
     progress.value = quizAnswers.size;
     progress.max = quizQuestions.length;
@@ -702,7 +702,7 @@
     const score = [...quizAnswers.values()].filter(Boolean).length;
     const percent = Math.round((score / quizQuestions.length) * 100);
     document.querySelector("#quiz-score").textContent =
-      `${score} av ${quizQuestions.length} riktige (${percent} %)`;
+      `${score} av ${quizQuestions.length} riktige (${percent} %)`;
     document.querySelector("#quiz-result-message").textContent =
       score === quizQuestions.length
         ? "Full pott! Ta med deg forståelsen videre til dine egne tall og årets regler."
