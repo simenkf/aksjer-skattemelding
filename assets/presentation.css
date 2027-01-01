@@ -126,7 +126,6 @@ button i[data-lucide] {
 .quiet-tag,
 .nav-group,
 .sidebar-heading,
-.path-index,
 .example-badge,
 .document-label,
 .takeaway > span {
@@ -394,26 +393,23 @@ main {
   gap: 16px;
   margin: 30px 0 18px;
 }
-.section-label h2,
 .section-label h3 {
   font-size: 19px;
   margin: 0;
 }
-.section-label .mono {
-  font-size: 10px;
-}
 
 .overview h1 {
-  font-size: 66px;
+  font-size: 6.3cqw;
   line-height: 1.02;
   font-weight: 600;
 }
 .overview-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 215px;
-  gap: 30px;
-  align-items: end;
-  margin-bottom: 35px;
+  grid-template-columns: 55fr 45fr;
+  gap: 2cqw;
+  align-items: center;
+  flex: 1;
+  margin-bottom: 8px;
 }
 .overview-heading .primary-button {
   margin-top: 18px;
@@ -423,75 +419,41 @@ main {
   max-width: 580px;
   font-size: 16px;
 }
-.overview-note {
-  border-left: 1px solid var(--line);
-  padding-left: 25px;
-  padding-bottom: 5px;
-  position: relative;
+@media screen {
+  .chapter.overview {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - var(--topbar) - var(--footer));
+    padding-block: clamp(16px, 3vh, 36px) 14px;
+  }
+  .overview-illustration {
+    align-self: stretch;
+    background: url("aksjer-og-skatt.svg") center / contain no-repeat;
+  }
+  @container (max-width: 650px) {
+    .overview-heading {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto minmax(110px, 1fr);
+      gap: 12px;
+    }
+    .overview h1 {
+      font-size: min(11cqw, 60px);
+    }
+  }
+  .overview .disclaimer {
+    margin-top: 8px;
+    padding-top: 12px;
+  }
 }
-.overview-note > .mono {
-  font-size: 9px;
-  color: var(--muted);
-}
-.overview-note p {
-  font: 400 21px/1.4 var(--heading);
-  margin: 14px 0 12px;
-}
-.overview-note strong {
-  font-weight: 600;
-}
-.overview-note > .muted {
-  font-size: 12px;
-}
-.overview-note > svg.lucide {
-  display: block;
-  color: var(--red);
-  margin-top: 16px;
-  width: 26px;
-  height: 26px;
-}
-.topic-cloud {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 18px 14px;
-  padding: 18px 12px 24px;
-}
-.topic-pill {
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid #cdded0;
-  border-radius: 999px;
-  background: var(--mint);
-  color: var(--green-dark);
-  padding: 10px 19px;
-  font-size: 13px;
-  text-decoration: none;
-  box-shadow: 0 4px 12px #202a2605;
-  transform: rotate(-2deg);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.topic-pill:nth-child(3n + 2) {
-  background: var(--blue-wash);
-  border-color: #d3ddf2;
-  color: var(--cobalt);
-  transform: translateY(5px) rotate(2deg);
-}
-.topic-pill:nth-child(3n) {
-  background: #f3f1e7;
-  border-color: #e2dfcd;
-  color: #665c32;
-  transform: translateY(-4px) rotate(1deg);
-}
-.topic-pill-large {
-  font: 600 22px var(--heading);
-  padding: 12px 24px;
-}
-.topic-pill:hover,
-.topic-pill:focus-visible {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 16px #202a2610;
+@media screen and (max-height: 750px) {
+  .overview .chapter-eyebrow {
+    margin-block: 8px;
+  }
+  .chapter.overview .lede,
+  .overview .primary-button {
+    margin-top: 10px;
+  }
 }
 .country-code {
   display: inline-grid;
@@ -501,48 +463,6 @@ main {
   border: 1px solid currentColor;
   font: 11px var(--mono);
   flex: 0 0 auto;
-}
-.learning-paths {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-.path {
-  color: var(--ink);
-  display: flex;
-  flex-direction: column;
-  padding: 17px 0 0;
-  border-top: 1px solid var(--line);
-  text-decoration: none;
-}
-.path:hover {
-  border-color: var(--green);
-}
-.path-index {
-  color: var(--red);
-  margin-bottom: 10px;
-}
-.path h3 {
-  font-size: 20px;
-  margin-bottom: 9px;
-}
-.path p {
-  font-size: 12px;
-  color: var(--muted);
-  max-width: 240px;
-}
-.path-link {
-  display: flex;
-  gap: 8px;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 11px;
-  color: var(--green);
-  margin-top: 18px;
-}
-.path-link svg {
-  width: 15px;
-  height: 15px;
 }
 .disclaimer {
   display: flex;
@@ -2449,29 +2369,8 @@ dialog::backdrop {
     padding-top: 48px;
     padding-inline: 70px;
   }
-  .overview h1 {
-    font-size: 82px;
-  }
   .overview .lede {
     font-size: 18px;
-  }
-  .overview-heading {
-    margin-bottom: 45px;
-  }
-  .topic-cloud {
-    padding-block: 24px 30px;
-  }
-  .learning-paths {
-    gap: 35px;
-  }
-  .path {
-    padding-top: 22px;
-  }
-  .path h3 {
-    font-size: 23px;
-  }
-  .path p {
-    font-size: 14px;
   }
   .chapter-title {
     font-size: 64px;
@@ -2491,19 +2390,6 @@ dialog::backdrop {
   }
   .topbar-edition {
     display: none;
-  }
-  .overview h1 {
-    font-size: 55px;
-  }
-  .overview-heading {
-    grid-template-columns: 1fr;
-  }
-  .overview-note {
-    display: none;
-  }
-  .topic-cloud {
-    gap: 14px 10px;
-    padding-inline: 0;
   }
   .two-column,
   .comparison-columns {
@@ -2599,12 +2485,6 @@ dialog::backdrop {
   .chapter {
     padding: 28px 25px 35px;
   }
-  .overview h1 {
-    font-size: 60px;
-  }
-  .overview-heading {
-    margin-bottom: 28px;
-  }
   .chapter-title {
     font-size: 44px;
   }
@@ -2649,27 +2529,12 @@ dialog::backdrop {
     text-align: right;
     max-width: 140px;
   }
-  .overview h1 {
-    font-size: 38px;
-  }
   .overview .lede {
     font-size: 15px;
     margin-top: 18px;
   }
   .overview .lede br {
     display: none;
-  }
-  .topic-cloud {
-    justify-content: flex-start;
-    gap: 13px 9px;
-    padding-block: 8px 18px;
-  }
-  .topic-pill {
-    padding: 8px 12px;
-    font-size: 11px;
-  }
-  .topic-pill-large {
-    font-size: 18px;
   }
   .quiz-question,
   .quiz-result {
@@ -2699,35 +2564,6 @@ dialog::backdrop {
   }
   .section-label {
     margin-top: 27px;
-  }
-  .section-label .mono {
-    display: none;
-  }
-  .learning-paths {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .path {
-    display: grid;
-    grid-template-columns: 24px 1fr;
-    gap: 0 12px;
-    padding-top: 18px;
-  }
-  .path-index {
-    grid-row: 1 / 4;
-    margin-top: 4px;
-  }
-  .path h3 {
-    font-size: 21px;
-  }
-  .path p {
-    max-width: none;
-    font-size: 13px;
-  }
-  .path-link {
-    grid-column: 2;
-    margin-top: 13px;
-    font-size: 12px;
   }
   .disclaimer {
     margin-top: 26px;
@@ -3018,9 +2854,6 @@ dialog::backdrop {
   .brand-mark {
     display: none;
   }
-  .overview h1 {
-    font-size: 33px;
-  }
   .chapter-title {
     font-size: 32px;
   }
@@ -3205,6 +3038,9 @@ dialog::backdrop {
     content-visibility: visible !important;
   }
   .chapter-title,
+  .overview-heading {
+    display: block;
+  }
   .overview h1 {
     font-size: 36pt;
   }
@@ -3246,7 +3082,6 @@ dialog::backdrop {
   .chapter-eyebrow {
     margin-bottom: 20px;
   }
-  .topic-pill,
   .download-feature,
   .lab-results,
   .ownership-example,

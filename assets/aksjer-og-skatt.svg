@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 350">
+  <defs>
+    <linearGradient id="card" x2="1" y2="1">
+      <stop stop-color="#217655"/>
+      <stop offset="1" stop-color="#124e39"/>
+    </linearGradient>
+    <g id="coin" stroke="#124e39" stroke-width="2.5">
+      <path fill="#aabe50" d="M-43 0v11a43 12 0 0 0 86 0V0"/>
+      <ellipse rx="43" ry="12" fill="#d8eb7a"/>
+    </g>
+  </defs>
+  <path fill="#e1ede3" d="M59 222C17 99 165 14 267 39s196 83 171 181S98 351 59 222"/>
+  <ellipse cx="250" cy="313" rx="198" ry="13" fill="#124e39" opacity=".1"/>
+  <g transform="rotate(8 307 167)" stroke="#202a26" stroke-width="3" stroke-linejoin="round">
+    <path fill="#202a26" d="M211 42h165l44 44v218H211z"/>
+    <path fill="white" d="M204 35h165l44 44v218H204z"/>
+    <path fill="#ccdafa" d="M369 35v44h44z"/>
+    <text x="222" y="76" fill="#124e39" stroke="none" font-family="sans-serif" font-size="17" font-weight="bold">Skattemelding</text>
+    <path stroke="#ccdafa" stroke-width="8" d="M223 104h168m-168 21h96m43 0h29m-168 21h76m63 0h29m-168 21h111m28 0h29"/>
+    <path stroke="#202a26" d="M224 190h167"/>
+    <rect x="222" y="210" width="171" height="62" rx="8" fill="#edf2fd" stroke="none"/>
+    <path stroke="#2857c4" stroke-width="6" stroke-linecap="round" d="M322 231h47m-47 17h30"/>
+  </g>
+  <g transform="rotate(-9 167 191)">
+    <rect x="51" y="106" width="237" height="167" rx="18" fill="#202a26"/>
+    <rect x="46" y="99" width="237" height="167" rx="18" fill="url(#card)" stroke="#202a26" stroke-width="3"/>
+    <g fill="#e8f1e9">
+      <circle cx="68" cy="119" r="4"/>
+      <circle cx="82" cy="119" r="4"/>
+      <circle cx="96" cy="119" r="4"/>
+      <path opacity=".25" d="M70 222h21v21H70zm40-32h21v53h-21zm40 17h21v36h-21zm40-43h21v79h-21zm40-13h21v92h-21z"/>
+    </g>
+    <path fill="none" stroke="#d8eb7a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" d="m78 204 42-37 40 18 42-43 18 7 32-26m-25-1 25 1-2 25"/>
+  </g>
+  <use href="#coin" x="175" y="297"/>
+  <use href="#coin" x="175" y="285"/>
+  <use href="#coin" x="175" y="273"/>
+  <use href="#coin" x="180" y="261"/>
+  <circle cx="389" cy="263" r="48" fill="#202a26"/>
+  <circle cx="385" cy="258" r="48" fill="#2857c4" stroke="#202a26" stroke-width="3"/>
+  <path d="m363 258 15 15 29-32" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path fill="#d8eb7a" stroke="#124e39" stroke-width="2" d="m104 37 6 19 19 6-19 6-6 19-6-19-19-6 19-6zM448 121l4 13 13 4-13 4-4 13-4-13-13-4 13-4z"/>
+</svg>
