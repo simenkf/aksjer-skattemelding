@@ -1266,7 +1266,14 @@ details a {
   width: 16px;
   height: 16px;
 }
-.video-link {
+.credit-links {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+  align-self: stretch;
+}
+.credit-links .document-link {
+  margin-top: 0;
   border: 1px solid #d3ddf2;
   background: var(--blue-wash);
   color: var(--cobalt);
@@ -1274,17 +1281,25 @@ details a {
   font-size: 17px;
   font-weight: 500;
 }
-.video-link:hover {
-  border-color: var(--cobalt);
-  color: var(--cobalt);
+.credit-links .document-link[data-nav] {
+  background: var(--mint);
+  border-color: #c9dfd1;
+  color: var(--green);
 }
-.video-link > svg:first-child {
+.credit-links .document-link:hover {
+  border-color: currentColor;
+}
+.credit-links .document-link > svg:first-child {
   width: 32px;
   height: 32px;
 }
-.video-link small {
+.credit-links small {
   font-size: 12px;
   font-weight: 400;
+}
+.filing-guide {
+  border: 1px solid var(--line);
+  padding: 20px;
 }
 .document-explainer {
   padding: 28px;
@@ -1370,6 +1385,13 @@ details a {
 }
 .notice-info > svg {
   color: var(--cobalt);
+}
+.notice-note {
+  border-left-color: #665c32;
+  background: #f3f1e7;
+}
+.notice-note > svg {
+  color: #665c32;
 }
 .notice p {
   font-size: 12px;

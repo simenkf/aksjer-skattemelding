@@ -201,23 +201,24 @@ test("the foreign tax credit chapter explains double taxation and both credit ca
   const credit = chapterMarkup("kreditfradrag");
   const text = credit.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   assert.match(text, /motvirke at samme inntekt beskattes to ganger/);
-  assert.match(text, /utenlandsk skatt trekkes fra den norske skatten på inntekten/);
   assert.match(text, /Selv om det trekkes 25 % kildeskatt til Irland/);
   assert.match(text, /øvre grense for kreditfradraget av skatteavtalen/);
   assert.match(text, /avtalen med Irland grensen til 15 % av brutto utbytte/);
   assert.doesNotMatch(text, /Den opprinnelige guiden/);
-  assert.match(text, /aldri bruke mer kreditfradrag for året enn den norske skatten på den samme inntekten før kreditfradrag/);
-  assert.match(text, /uansett hvor mye skatt du har betalt i utlandet/);
-  assert.match(text, /skatt på utbyttet 1 000 kr, er dette også taket for kreditfradraget, selv om Irland har trukket 2 500 kr/);
-  assert.match(text, /Full skjerming kan gi null norsk skatt og dermed null kreditfradrag å bruke det året/);
+  assert.match(text, /«annen utenlandsinntekt».*samlet norsk inntektsskatt før kreditfradrag som forholdsmessig faller på denne kategorien/);
+  assert.match(credit, /href="https:\/\/lovdata\.no\/lov\/1999-03-26-14\/§16-21"/);
+  assert.match(text, /brutto utbytte med i utenlandsinntekten, selv om skjerming reduserer det skattepliktige utbyttet til null/);
+  assert.match(text, /Avtalegrense, 15 % 1 500 kr .*5 % av 22 000 kr 1 100 kr Maksimalt kreditfradrag i år 1 100 kr/);
 });
 
-test("the credit walkthrough video remains prominent outside collapsible details", () => {
+test("the credit video and filing guide with demo are visible without expanding details", () => {
   const credit = chapterMarkup("kreditfradrag");
   const outsideDetails = credit.replace(/<details\b[^>]*>[\s\S]*?<\/details>/g, "");
-  const video = outsideDetails.match(
-    /<a\s+class="document-link video-link"[\s\S]*?<\/a>/,
-  );
+  assert.match(outsideDetails, /<h3>Hvor i skattemeldingen\?<\/h3>\s*<p>\s*<a class="text-link" href="#skattemeldingen" data-nav\s*>Se demoen på slide 8/);
+  const links = outsideDetails.match(/<div class="credit-links">([\s\S]*?)<\/div>/);
+  assert.ok(links);
+  assert.match(links[1], /href="#spareeksempler" data-nav[\s\S]*?Se sju eksempler på spart skatt/);
+  const video = links[1].match(/<a\b[^>]*>[\s\S]*?<\/a>/);
   assert.ok(video, "The video must be accessible without expanding details");
   assert.match(video[0], /href="https:\/\/www\.youtube\.com\/watch\?v=VzX4a1A9XNQ"/);
   assert.match(video[0], /data-lucide="circle-play" aria-hidden="true"/);
