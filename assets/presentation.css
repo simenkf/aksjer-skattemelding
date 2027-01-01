@@ -1377,6 +1377,9 @@ details a {
 .notice + .lede {
   margin-top: 24px;
 }
+#skjerming .math-note {
+  margin-top: 28px;
+}
 .shielding-formulas {
   display: grid;
   grid-template-columns: max-content auto;
